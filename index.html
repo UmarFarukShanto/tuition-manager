@@ -3,586 +3,919 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shanto MedEdu | Premium Tuition Manager</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shanto MedEdu | Tuition Manager</title>
 <style>
 :root{
---navy:#101d3a;--navy2:#192c50;--blue:#3568e8;
---blue2:#244fb8;--bg:#f3f6fc;--white:#fff;
---text:#202c43;--muted:#8190a8;--green:#15966a;
---red:#dc5252;--border:#e7ebf3;
---shadow:0 7px 25px rgba(20,40,80,.06)
+--navy:#101d3a;--navy2:#1a2e55;--blue:#3568e8;
+--bg:#f3f6fc;--white:#fff;--text:#1e293b;
+--muted:#64748b;--line:#e2e8f0;--green:#15966b;
+--red:#dc4c4c;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.layout{display:flex;min-height:100vh}
-.sidebar{
-width:245px;background:linear-gradient(180deg,#101d3a,#1a315b);
-color:white;position:fixed;left:0;top:0;bottom:0;
-overflow-y:auto;z-index:20;padding:22px 13px;
-}
-.brand{text-align:center;padding:8px 5px 25px;border-bottom:1px solid #ffffff20}
-.brand h1{font-size:22px;margin:0;letter-spacing:.3px}
-.brand p{font-size:11px;color:#c1d1f0;margin:7px 0 0}
-.nav-label{font-size:10px;color:#94a9d2;letter-spacing:1.5px;padding:23px 12px 8px;font-weight:bold}
-.nav-btn{
-width:100%;display:flex;align-items:center;gap:12px;
-border:0;background:transparent;color:#d5def1;
-padding:12px;border-radius:9px;text-align:left;
-font-size:13px;font-weight:600;margin:2px 0;
-}
-.nav-btn .ico{width:23px;text-align:center;font-size:17px}
-.nav-btn:hover{background:#ffffff15;color:white}
-.nav-btn.active{background:linear-gradient(120deg,#3568e8,#2852b7);color:white;box-shadow:0 5px 15px #0002}
-.sidebar-foot{padding:20px 10px;color:#aebdd8;font-size:11px;line-height:1.7}
-.main{margin-left:245px;width:calc(100% - 245px);min-width:0}
-.topbar{
-height:66px;background:white;border-bottom:1px solid var(--border);
-display:flex;align-items:center;justify-content:space-between;
-padding:0 28px;position:sticky;top:0;z-index:10;
-}
-.top-title{font-size:15px;font-weight:bold;color:var(--navy)}
-.top-date{font-size:12px;color:var(--muted)}
-.content{max-width:1450px;margin:auto;padding:26px}
-.page{display:none}.page.active{display:block}
-.page-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-.page-heading h2{font-size:25px;margin:0;color:var(--navy)}
-.page-heading p{font-size:12px;color:var(--muted);margin:7px 0 0}
-.panel,.stat{
-background:white;border:1px solid var(--border);
-border-radius:15px;padding:20px;margin-bottom:18px;box-shadow:var(--shadow)
-}
-.panel h3{font-size:16px;color:var(--navy);margin:0 0 15px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
-.stat{margin:0;padding:19px;position:relative;overflow:hidden}
-.stat:after{content:"";position:absolute;width:65px;height:65px;border-radius:50%;right:-20px;top:-20px;background:#3568e812}
-.stat .stat-icon{font-size:21px}
-.stat span{display:block;color:var(--muted);font-size:12px;margin-top:10px}
-.stat strong{display:block;color:var(--blue);font-size:27px;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-label{display:block;font-size:12px;font-weight:700;color:#45536b;margin:12px 0 6px}
-input,select,textarea{
-width:100%;padding:11px 12px;border:1px solid #dce2ed;
-border-radius:9px;background:#fbfcff;color:var(--text);font-size:14px;outline:none
-}
-input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3568e817;background:white}
-textarea{min-height:75px;resize:vertical}
-.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-size:12px;font-weight:bold;margin:3px}
-.btn:hover{filter:brightness(.94)}
-.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.gray{background:#64748b}.btn.light{background:#eaf0ff;color:#285bc0}
-.btn.small{padding:7px 9px;font-size:11px}
-.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th{background:#f0f4fc;color:#334c79;font-weight:700;text-align:left}
-td,th{padding:11px 9px;border-bottom:1px solid var(--border);vertical-align:middle}
-tr:hover td{background:#fafbff}
-.muted{color:var(--muted);font-size:12px}
-.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#eaf0ff;color:#285bc0;font-size:10px;font-weight:bold}
-.badge.green{background:#e2f6ee;color:#14845c}
-.badge.red{background:#ffeded;color:#c63c3c}
-.notice{background:#edf4ff;border-left:4px solid var(--blue);padding:13px;border-radius:8px;font-size:12px;line-height:1.6}
-.hidden{display:none!important}
-.empty{text-align:center;padding:20px;color:var(--muted);font-size:13px}
-.profile-card{display:flex;gap:16px;align-items:center;background:linear-gradient(120deg,#142b54,#3568b8);color:white;padding:22px;border-radius:13px;margin-bottom:16px}
-.avatar{width:60px;height:60px;border-radius:50%;background:#ffffff25;display:grid;place-items:center;font-size:25px;font-weight:bold}
-.profile-card h3{color:white;margin:0 0 7px}
-.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.quick{border:1px solid var(--border);border-radius:11px;padding:15px;text-align:center;background:#fafbff;cursor:pointer}
-.quick:hover{background:#eaf0ff}
-.quick span{font-size:22px;display:block;margin-bottom:7px}
-.quick strong{font-size:12px;color:var(--navy)}
-.mobile-head{display:none}
-footer{text-align:center;color:var(--muted);padding:25px;font-size:11px}
-@media(max-width:950px){
-.sidebar{width:205px}.main{margin-left:205px;width:calc(100% - 205px)}
-.stats{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:680px){
-.sidebar{width:100%;height:auto;top:auto;bottom:0;left:0;right:0;
-display:flex;overflow-x:auto;padding:5px;background:#101d3a}
-.brand,.nav-label,.sidebar-foot{display:none}
-#navItems{display:flex;gap:4px;width:max-content}
-.nav-btn{width:auto;min-width:67px;display:flex;flex-direction:column;gap:3px;
-padding:7px 8px;margin:0;text-align:center;font-size:9px}
-.nav-btn .ico{font-size:18px}
-.main{margin:0;width:100%;padding-bottom:68px}
-.topbar{height:54px;padding:0 14px}
-.content{padding:14px}
-.page-heading h2{font-size:21px}
-.panel{padding:14px}
-.stats{gap:9px}
-.stat{padding:13px}
-.stat strong{font-size:23px}
-.grid,.grid-3{grid-template-columns:1fr}
-.quick-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media print{
-.sidebar,.topbar,footer,.no-print{display:none!important}
-.main{margin:0;width:100%}.content{padding:0}
+button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:600}
+.secondary{background:#e8eefc;color:#234aa8}
+.danger{background:#fee2e2;color:#b42318}
+.small{padding:6px 9px;font-size:12px}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:var(--navy);color:white;padding:22px 14px;flex-shrink:0}
+.brand{text-align:center;padding:8px 5px 22px}
+.brand h2{margin:0 0 6px;font-size:21px}
+.brand p{margin:0;color:#b8c6e4;font-size:12px}
+.nav{display:grid;gap:6px}
+.nav button{background:transparent;text-align:left;color:#dbe6ff;font-weight:500}
+.nav button.active,.nav button:hover{background:#2c4779;color:white}
+.main{flex:1;min-width:0;padding:24px;max-width:1500px;margin:auto;width:100%}
+.top{display:flex;justify-content:center;align-items:center;margin-bottom:20px}
+.top h1{text-align:center;color:var(--navy);font-size:25px;margin:0}
+.page{display:none}
+.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 3px 12px #152b4d08;margin-bottom:15px}
+.stat{font-size:28px;font-weight:700;color:var(--navy);margin:8px 0}
+.muted{color:var(--muted);font-size:13px}
+.section-title{margin:0 0 14px;color:var(--navy)}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:600;color:#475569}
+.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:var(--text);min-width:0}
+.field textarea{min-height:75px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tablewrap{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:top}
+th{background:#f8fafc;color:#475569}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#e8eefc;color:#234aa8;font-size:12px}
+.notice{padding:12px;border-radius:9px;background:#fff7e6;color:#805400;font-size:13px;margin-bottom:14px}
+.mobilebar{display:none}
+.profile{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:white}
+.profile h3{margin:0 0 6px}
+@media(max-width:760px){
+.app{display:block}
+.sidebar{display:none}
+.main{padding:15px 12px 82px}
+.top h1{font-size:20px}
+.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);overflow-x:auto;z-index:5;padding:7px;gap:5px}
+.mobilebar button{white-space:nowrap;font-size:11px;padding:9px;background:transparent}
+.mobilebar button.active{background:#2c4779}
+.card{padding:14px}
 }
 </style>
 </head>
 <body>
-<div class="layout">
+
+<div class="app">
 <aside class="sidebar">
 <div class="brand">
-<h1>Shanto MedEdu</h1>
-<p>ACADEMIC AND ADMISSION CARE</p>
+<h2>Shanto MedEdu</h2>
+<p>Academic & Admission Care</p>
 </div>
-<div id="navItems"></div>
-<div class="sidebar-foot">01793-096588<br>01518-905527<br><br>Tuition Management System</div>
+<div class="nav" id="sideNav"></div>
 </aside>
 
-<div class="main">
-<div class="topbar">
-<div class="top-title" id="topTitle">Dashboard</div>
-<div class="top-date" id="topDate"></div>
+<main class="main">
+<div class="top">
+<h1>Shanto MedEdu | Tuition Manager</h1>
 </div>
-<div class="content" id="app"></div>
-<footer>Shanto MedEdu | Academic and Admission Care</footer>
+<div id="app"></div>
+</main>
 </div>
-</div>
+
+<div class="mobilebar" id="mobileNav"></div>
 
 <script>
-"use strict";
+'use strict';
 
+/* DATABASE KEYS: পুরোনো তথ্য অক্ষত থাকবে */
 const KEY={
- logs:'sm_logs',students:'sm_students',exams:'sm_exams',
- batches:'sm_batches',chapters:'sm_chapter_states'
+logs:'sm_logs',
+students:'sm_students',
+exams:'sm_exams',
+batches:'sm_batches',
+chapters:'sm_chapter_states'
 };
-const EXTRA=['sm_attendance','sm_fees','sm_homework','sm_routine','sm_expenses'];
-const $=id=>document.getElementById(id);
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const today=()=>new Date().toISOString().slice(0,10);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const get=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return []}};
-const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 
-let logs=get(KEY.logs),students=get(KEY.students),exams=get(KEY.exams),
-batches=get(KEY.batches),chapters=get(KEY.chapters),
-attendance=get('sm_attendance'),fees=get('sm_fees'),
-homework=get('sm_homework'),routine=get('sm_routine'),
-expenses=get('sm_expenses');
-
-const nav=[
-['dashboard','⌂','Dashboard','OVERVIEW'],
-['classes','▣','Daily Classes','ACADEMIC'],
-['students','♙','Students','ACADEMIC'],
-['batches','▤','Batches','ACADEMIC'],
-['chapters','▦','Chapters','ACADEMIC'],
-['exams','✎','Exams','ACADEMIC'],
-['attendance','✓','Attendance','MANAGEMENT'],
-['fees','৳','Fees','MANAGEMENT'],
-['homework','▧','Homework','MANAGEMENT'],
-['routine','◷','Routine','MANAGEMENT'],
-['reports','▥','Reports','ANALYTICS'],
-['calendar','▦','Calendar','ANALYTICS'],
-['backup','⬇','Backup','SYSTEM']
+const EXTRA=[
+'sm_attendance','sm_fees','sm_homework',
+'sm_routine','sm_expenses'
 ];
-let current='dashboard',profileId='';
 
-function saveAll(){
-put(KEY.logs,logs);put(KEY.students,students);put(KEY.exams,exams);
-put(KEY.batches,batches);put(KEY.chapters,chapters);
-put('sm_attendance',attendance);put('sm_fees',fees);
-put('sm_homework',homework);put('sm_routine',routine);
-put('sm_expenses',expenses);
-}
-function navHTML(){
-let html='',last='';
-nav.forEach(([id,ico,name,group])=>{
-if(group!==last){html+=`<div class="nav-label">${group}</div>`;last=group}
-html+=`<button class="nav-btn" data-page="${id}" onclick="navigate('${id}')"><span class="ico">${ico}</span>${name}</button>`;
-});
-$('navItems').innerHTML=html;
-}
-function page(id){return $('page-'+id)}
-function navigate(id){
-current=id;
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-page(id)?.classList.add('active');
-document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
-$('topTitle').textContent=nav.find(x=>x[0]===id)?.[2]||id;
-}
-function heading(title,subtitle='Manage your academic records'){
-return `<div class="page-heading"><div><h2>${title}</h2><p>${subtitle}</p></div></div>`;
-}
-function panel(title,body){
-return `<section class="panel"><h3>${title}</h3>${body}</section>`;
-}
-function field(label,html){return `<label>${label}</label>${html}`}
-function input(id,label,type='text',value=''){
-return field(label,`<input id="${id}" type="${type}" value="${esc(value)}">`);
-}
-function area(id,label){return field(label,`<textarea id="${id}"></textarea>`)}
-function opts(arr,selected=''){
-return arr.map(x=>`<option value="${esc(x)}" ${x===selected?'selected':''}>${esc(x)}</option>`).join('');
-}
-function select(id,label,options){
-return field(label,`<select id="${id}">${options}</select>`);
-}
-function levelOpts(v='SSC'){
-return `<option ${v==='SSC'?'selected':''}>SSC</option><option ${v==='HSC'?'selected':''}>HSC</option>`;
-}
-function subjectOpts(level,selected=''){
-return opts(level==='SSC'?['Physics','Chemistry','Biology']:['Chemistry','Biology'],selected);
-}
-function names(){return [...new Set(students.map(s=>s.name))]}
-function studentSelect(id,label){
-return select(id,label,`<option value="">Select Student</option>${opts(names())}`);
-}
-function table(data,keys){
-if(!data.length)return '<div class="empty">No records available</div>';
-return `<div class="table-wrap"><table><thead><tr>${keys.map(k=>`<th>${esc(k)}</th>`).join('')}<th>Action</th></tr></thead><tbody>
-${data.map(x=>`<tr>${keys.map(k=>`<td>${esc(x[k]??'')}</td>`).join('')}
-<td><button class="btn red small" onclick="removeRecord('${esc(x.id)}')">Delete</button></td></tr>`).join('')}
-</tbody></table></div>`;
-}
-function removeRecord(id){
-if(!confirm('Delete this record?'))return;
-[logs,students,exams,batches,chapters,attendance,fees,homework,routine,expenses].forEach(a=>{
-let i=a.findIndex(x=>x.id===id);if(i>=0)a.splice(i,1);
-});
-saveAll();renderAll();
-}
+const titles={
+dashboard:'Dashboard',
+classes:'Daily Classes',
+students:'Students',
+batches:'Batches',
+chapters:'Chapter Tracking',
+exams:'Exam Management',
+attendance:'Attendance',
+fees:'Fees',
+homework:'Homework',
+routine:'Routine',
+reports:'Reports & Expenses',
+calendar:'Calendar',
+backup:'Backup'
+};
 
-/* CHAPTER DATA */
-const chapterCatalog={
+const pageIds=Object.keys(titles);
+
+const subjects={
+SSC:['Physics','Chemistry','Biology'],
+HSC:['Chemistry','Biology']
+};
+
+/* Chapter catalogue: প্রয়োজন হলে পরে NCTB বই দেখে যাচাই ও সম্প্রসারণ করবে */
+const chapters={
 SSC:{
-Physics:['ভৌত রাশি এবং পরিমাপ','গতি','বল','কাজ, ক্ষমতা ও শক্তি','পদার্থের অবস্থা ও চাপ','বস্তুর উপর তাপের প্রভাব','তরঙ্গ ও শব্দ','আলোর প্রতিফলন','আলোর প্রতিসরণ','স্থির বিদ্যুৎ','চল বিদ্যুৎ','বিদ্যুতের চৌম্বক ক্রিয়া','আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স','জীবন বাঁচাতে পদার্থবিজ্ঞান'],
-Chemistry:['পদার্থের অবস্থা','পদার্থের গঠন','পদার্থের বৈশিষ্ট্য এবং তাদের ব্যবহার','পর্যায় সারণি','রাসায়নিক বন্ধন','মোলের ধারণা ও রাসায়নিক গণনা','রাসায়নিক বিক্রিয়া','রসায়ন ও শক্তি','এসিড-ক্ষারক সমতা','খনিজ সম্পদ: ধাতু ও অধাতু','খনিজ সম্পদ: জীবাশ্ম','আমাদের জীবনে রসায়ন'],
-Biology:['জীবন পাঠ','জীবকোষ ও টিস্যু','কোষ বিভাজন','জীবনীশক্তি','খাদ্য, পুষ্টি এবং পরিপাক','জীবে পরিবহন','গ্যাসীয় বিনিময়','রেচন প্রক্রিয়া','দৃঢ়তা প্রদান ও চলন','সমন্বয়','জীবের প্রজনন','জীবের বংশগতি ও বিবর্তন','জীবের পরিবেশ']
+Physics:[
+'ভৌত রাশি এবং পরিমাপ','গতি','বল','কাজ, ক্ষমতা ও শক্তি',
+'পদার্থের অবস্থা ও চাপ','বস্তুর উপর তাপের প্রভাব',
+'তরঙ্গ ও শব্দ','আলোর প্রতিফলন','আলোর প্রতিসরণ',
+'স্থির বিদ্যুৎ','চল বিদ্যুৎ','বিদ্যুতের চৌম্বক ক্রিয়া',
+'আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স',
+'জীবন বাঁচাতে পদার্থবিজ্ঞান'
+],
+Chemistry:[
+'রসায়নের ধারণা','পদার্থের অবস্থা','পদার্থের গঠন',
+'পর্যায় সারণি','রাসায়নিক বন্ধন',
+'মোলের ধারণা ও রাসায়নিক গণনা',
+'রাসায়নিক বিক্রিয়া','রসায়ন ও শক্তি',
+'এসিড-ক্ষারক সমতা','খনিজ সম্পদ: ধাতু-অধাতু',
+'জীবাশ্ম','আমাদের জীবনে রসায়ন'
+],
+Biology:[
+'জীবন পাঠ','জীবকোষ ও টিস্যু','কোষ বিভাজন',
+'জীবনীশক্তি','খাদ্য, পুষ্টি এবং পরিপাক',
+'জীবে পরিবহন','গ্যাসীয় বিনিময়','রেচন প্রক্রিয়া',
+'দৃঢ়তা প্রদান ও চলন','সমন্বয়','জীবের প্রজনন',
+'জীবের বংশগতি ও বিবর্তন','জীবের পরিবেশ'
+]
 },
 HSC:{
-Chemistry:['ল্যাবরেটরির নিরাপদ ব্যবহার','গুণগত রসায়ন','মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন','রাসায়নিক পরিবর্তন','কর্মমুখী রসায়ন','পরিবেশ রসায়ন','জৈব রসায়ন','পরিমাণগত রসায়ন','তড়িৎ রসায়ন','অর্থনৈতিক রসায়ন'],
-Biology:['কোষ ও এর গঠন','কোষ বিভাজন','কোষ রসায়ন','অণুজীব','শৈবাল ও ছত্রাক','ব্রায়োফাইটা ও টেরিডোফাইটা','নগ্নবীজী ও আবৃতবীজী উদ্ভিদ','টিস্যু ও টিস্যুতন্ত্র','উদ্ভিদ শারীরতত্ত্ব','উদ্ভিদ প্রজনন','জীবপ্রযুক্তি','জীবের পরিবেশ ও বিস্তার','প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস','প্রাণীর পরিচিতি','পরিপাক ও শোষণ','রক্ত ও সঞ্চালন','শ্বাসক্রিয়া ও শ্বসন','বর্জ্য ও নিষ্কাশন','চলন ও অঙ্গচালনা','সমন্বয় ও নিয়ন্ত্রণ']
+Chemistry:[
+'ল্যাবরেটরির নিরাপদ ব্যবহার','গুণগত রসায়ন',
+'মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন',
+'রাসায়নিক পরিবর্তন','কর্মমুখী রসায়ন',
+'পরিবেশ রসায়ন','জৈব রসায়ন','পরিমাণগত রসায়ন',
+'তড়িৎ রসায়ন','অর্থনৈতিক রসায়ন'
+],
+Biology:[
+'কোষ ও এর গঠন','কোষ বিভাজন','কোষ রসায়ন',
+'অণুজীব','শৈবাল ও ছত্রাক',
+'ব্রায়োফাইটা ও টেরিডোফাইটা',
+'নগ্নবীজী ও আবৃতবীজী উদ্ভিদ',
+'টিস্যু ও টিস্যুতন্ত্র','উদ্ভিদ শারীরতত্ত্ব',
+'উদ্ভিদ প্রজনন','জীবপ্রযুক্তি',
+'প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস',
+'প্রাণীর পরিচিতি','মানব শারীরতত্ত্ব',
+'মানবদেহের প্রতিরক্ষা','জিনতত্ত্ব ও বিবর্তন',
+'প্রাণীর আচরণ'
+]
 }
 };
-function chapterList(level,subject){return chapterCatalog[level]?.[subject]||[]}
 
-/* DASHBOARD */
+const $=id=>document.getElementById(id);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+const today=()=>{
+const d=new Date();
+return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+};
+
+const get=k=>{
+try{
+let v=JSON.parse(localStorage.getItem(k)||'[]');
+return Array.isArray(v)?v:[];
+}catch(e){return []}
+};
+
+const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+
+let current='dashboard';
+let month=new Date().getMonth();
+let year=new Date().getFullYear();
+
+let logs=get(KEY.logs);
+let students=get(KEY.students);
+let exams=get(KEY.exams);
+let batches=get(KEY.batches);
+let chapterStates=get(KEY.chapters);
+let attendance=get('sm_attendance');
+let fees=get('sm_fees');
+let homework=get('sm_homework');
+let routine=get('sm_routine');
+let expenses=get('sm_expenses');
+
+function saveAll(){
+set(KEY.logs,logs);
+set(KEY.students,students);
+set(KEY.exams,exams);
+set(KEY.batches,batches);
+set(KEY.chapters,chapterStates);
+set('sm_attendance',attendance);
+set('sm_fees',fees);
+set('sm_homework',homework);
+set('sm_routine',routine);
+set('sm_expenses',expenses);
+renderAll();
+}
+
+function esc(s){
+return String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;',
+'"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function navHTML(){
+let h=pageIds.map(id=>
+`<button data-page="${id}" class="${id===current?'active':''}">${titles[id]}</button>`
+).join('');
+
+$('sideNav').innerHTML=h;
+$('mobileNav').innerHTML=h;
+
+document.querySelectorAll('[data-page]').forEach(b=>{
+b.onclick=()=>show(b.dataset.page);
+});
+}
+
+function show(id){
+current=id;
+navHTML();
+renderAll();
+}
+
+function page(id){
+return $('page-'+id);
+}
+
+function shell(id,html){
+page(id).innerHTML=html;
+}
+
+function options(arr,selected=''){
+return arr.map(x=>
+`<option ${x===selected?'selected':''} value="${esc(x)}">${esc(x)}</option>`
+).join('');
+}
+
+function studentOptions(){
+return students.map(s=>
+`<option value="${esc(s.name)}">${esc(s.name)} (${esc(s.level)} ${esc(s.cls)})</option>`
+).join('');
+}
+
+function table(headers,rows){
+return `<div class="tablewrap"><table>
+<thead><tr>${headers.map(x=>`<th>${x}</th>`).join('')}</tr></thead>
+<tbody>${rows.length?rows.join(''):`<tr><td class="empty" colspan="${headers.length}">কোনো তথ্য নেই</td></tr>`}</tbody>
+</table></div>`;
+}
+
+function del(type,id){
+if(!confirm('এই তথ্যটি মুছে ফেলবেন?'))return;
+
+const arrays={
+logs,students,exams,batches,chapterStates,
+attendance,fees,homework,routine,expenses
+};
+
+const arr=arrays[type];
+if(!arr)return;
+
+const index=arr.findIndex(x=>x.id===id);
+if(index>=0)arr.splice(index,1);
+
+saveAll();
+}
+
+function btnDel(type,id){
+return `<button class="danger small" onclick="del('${type}','${esc(id)}')">Delete</button>`;
+}
+
+/* Dashboard */
 function renderDashboard(){
-page('dashboard').innerHTML=heading('Dashboard','Welcome to your academic management workspace')+`
-<div class="stats">
-<div class="stat"><div class="stat-icon">♙</div><span>Total Students</span><strong>${students.length}</strong></div>
-<div class="stat"><div class="stat-icon">▣</div><span>Total Classes</span><strong>${logs.length}</strong></div>
-<div class="stat"><div class="stat-icon">▦</div><span>Completed Chapters</span><strong>${chapters.filter(x=>x.status==='Completed').length}</strong></div>
-<div class="stat"><div class="stat-icon">৳</div><span>Total Fees Received</span><strong>৳${fees.reduce((a,b)=>a+Number(b.amount||0),0)}</strong></div>
+shell('dashboard',`
+<div class="grid">
+<div class="card"><div class="muted">Total Students</div><div class="stat">${students.length}</div></div>
+<div class="card"><div class="muted">Classes Recorded</div><div class="stat">${logs.filter(x=>!['Off Day','Cancelled Class'].includes(x.type)).length}</div></div>
+<div class="card"><div class="muted">Exams</div><div class="stat">${exams.length}</div></div>
+<div class="card"><div class="muted">Fees Collected</div><div class="stat">${fees.reduce((a,x)=>a+(Number(x.amount)||0),0)} ৳</div></div>
 </div>
-${panel('Quick Actions',`<div class="quick-grid">
-<div class="quick" onclick="navigate('classes')"><span>＋</span><strong>Add Class</strong></div>
-<div class="quick" onclick="navigate('students')"><span>♙</span><strong>Add Student</strong></div>
-<div class="quick" onclick="navigate('exams')"><span>✎</span><strong>Add Exam</strong></div>
-<div class="quick" onclick="navigate('backup')"><span>⬇</span><strong>Backup Data</strong></div>
-</div>`)}
-${panel('Recent Classes',table(logs.slice().reverse().slice(0,8),['date','person','level','subject','chapter','duration']))}
-${panel('Upcoming / Pending Homework',table(homework.filter(x=>x.status!=='Completed').slice(0,5),['person','task','due','status']))}
-`;
+<div class="card">
+<h3 class="section-title">আজকের ক্লাস (${today()})</h3>
+${table(['সময়','শিক্ষার্থী/ব্যাচ','বিষয়','ধরন'],
+logs.filter(x=>x.date===today()).map(x=>
+`<tr><td>${esc(x.time)}</td><td>${esc(x.person)}</td><td>${esc(x.subject)}</td><td>${esc(x.type)}</td></tr>`
+))}
+</div>
+<div class="card">
+<h3 class="section-title">Welcome to Shanto MedEdu</h3>
+<p class="muted">তোমার সব Tuition Management এক জায়গায়। নিয়মিত Backup রাখবে।</p>
+</div>
+`);
 }
 
-/* CLASSES */
+/* Daily Classes */
 function renderClasses(){
-page('classes').innerHTML=heading('Daily Classes','Record every teaching session')+
-panel('Add New Class',`
-<div class="grid">
-${input('clDate','Date','date',today())}
-${select('clType','Class Type',opts(['Regular Class','Extra Class','Off Day','Cancelled Class']))}
-${select('clLevel','Academic Level',levelOpts())}
-${select('clStudent','Student / Batch',`<option value="">Select</option>${opts(names())}${opts(batches.map(x=>x.name))}`)}
-${select('clSubject','Subject',subjectOpts('SSC'))}
-${select('clChapter','Chapter',opts(chapterList('SSC','Physics')))}
-${input('clTime','Class Time','time','17:00')}
-${select('clDuration','Duration',opts(['30','45','60','90','120'].map(x=>x+' minutes'),'60 minutes'))}
-</div>
-${input('clLesson','Lesson / Portion')}
-${area('clHomework','Homework')}
-${area('clNotes','Notes')}
-<div class="actions"><button class="btn green" onclick="addClass()">Save Class</button></div>
-`)+panel('Class History',table(logs.slice().reverse(),['date','type','person','level','subject','chapter','duration']));
-$('clLevel').onchange=()=>{$('clSubject').innerHTML=subjectOpts(val('clLevel'));updateClassChapters()};
-$('clSubject').onchange=updateClassChapters;updateClassChapters();
-}
-function val(id){return $(id)?.value?.trim()||''}
-function updateClassChapters(){$('clChapter').innerHTML=opts(chapterList(val('clLevel'),val('clSubject')))}
-function addClass(){
-if(!val('clStudent'))return alert('Select a student or batch');
-logs.push({id:uid(),date:val('clDate')||today(),type:val('clType'),level:val('clLevel'),person:val('clStudent'),subject:val('clSubject'),chapter:val('clChapter'),time:val('clTime'),duration:val('clDuration'),lesson:val('clLesson'),homework:val('clHomework'),notes:val('clNotes')});
-saveAll();renderClasses();alert('Class saved successfully');
-}
-
-/* STUDENTS */
-function renderStudents(){
-page('students').innerHTML=heading('Students','Manage student profiles and academic records')+
-panel('Add New Student',`
-<div class="grid">
-${input('sName','Student Name')}
-${select('sLevel','Academic Level',levelOpts())}
-${select('sClass','Class / Year',opts(['Class 9','Class 10','HSC 1st Year','HSC 2nd Year','Other']))}
-${input('sSchool','School / College')}
-${input('sPhone','Student Phone','tel')}
-${input('sGuardian','Guardian Phone','tel')}
-</div>
-${area('sNotes','Additional Notes')}
-<button class="btn green" onclick="addStudent()">＋ Save Student</button>
-`)+panel('Student Directory',`<input id="studentSearch" placeholder="Search by student name, school or phone..." oninput="filterStudents()"><div id="studentList"></div>`)+`<div id="profilePanel"></div>`;
-filterStudents();
-}
-function addStudent(){
-let name=val('sName');if(!name)return alert('Enter student name');
-students.push({id:uid(),name,level:val('sLevel'),cls:val('sClass'),school:val('sSchool'),phone:val('sPhone'),guardian:val('sGuardian'),notes:val('sNotes')});
-saveAll();renderStudents();alert('Student added');
-}
-function filterStudents(){
-let q=($('studentSearch')?.value||'').toLowerCase();
-let a=students.filter(s=>(s.name+s.school+s.phone).toLowerCase().includes(q));
-$('studentList').innerHTML=a.map(s=>`
-<div class="panel" style="margin-top:12px">
-<div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
-<div><b>${esc(s.name)}</b> <span class="badge">${esc(s.level)}</span>
-<div class="muted" style="margin-top:7px">${esc(s.cls)} · ${esc(s.school)} · ${esc(s.phone)}</div></div>
-<div class="avatar" style="width:42px;height:42px;background:#eaf0ff;color:#3568e8;font-size:17px">${esc(s.name.charAt(0).toUpperCase())}</div>
+shell('classes',`
+<div class="card">
+<h3 class="section-title">ক্লাস রেকর্ড যোগ করুন</h3>
+<div class="formgrid">
+<div class="field"><label>তারিখ</label><input id="cDate" type="date" value="${today()}"></div>
+<div class="field"><label>ক্লাসের ধরন</label><select id="cType">${options(['Regular Class','Extra Class','Off Day','Cancelled Class'])}</select></div>
+<div class="field"><label>Level</label><select id="cLevel" onchange="updateClassSubjects()">${options(['SSC','HSC'])}</select></div>
+<div class="field"><label>Student / Batch</label><select id="cPerson">${studentOptions()}${batches.map(b=>`<option value="${esc(b.name)}">${esc(b.name)} (Batch)</option>`).join('')}</select></div>
+<div class="field"><label>Subject</label><select id="cSubject">${options(subjects.SSC)}</select></div>
+<div class="field"><label>Chapter</label><input id="cChapter" placeholder="অধ্যায়ের নাম"></div>
+<div class="field"><label>সময়</label><input id="cTime" type="time" value="16:00"></div>
+<div class="field"><label>Duration (minutes)</label><input id="cDuration" type="number" value="60" min="1"></div>
+<div class="field"><label>আজ কী পড়ানো হয়েছে</label><input id="cLesson"></div>
+<div class="field"><label>Homework</label><input id="cHomework"></div>
+<div class="field"><label>Notes</label><input id="cNotes"></div>
 </div>
 <div class="actions">
-<button class="btn small" onclick="viewProfile('${s.id}')">View Profile</button>
-<button class="btn green small" onclick="downloadStudentPDF('${s.id}')">↓ Download PDF</button>
-<button class="btn red small" onclick="removeRecord('${s.id}')">Delete</button>
-</div></div>`).join('')||'<div class="empty">No students found</div>';
-}
-function viewProfile(id){
-profileId=id;let s=students.find(x=>x.id===id);if(!s)return;
-let l=logs.filter(x=>x.person===s.name),c=chapters.filter(x=>x.person===s.name),e=exams.filter(x=>x.person===s.name),a=attendance.filter(x=>x.student===s.name),f=fees.filter(x=>x.student===s.name),h=homework.filter(x=>x.person===s.name);
-$('profilePanel').innerHTML=`
-<div class="panel" style="margin-top:18px">
-<div class="profile-card"><div class="avatar">${esc(s.name.charAt(0).toUpperCase())}</div>
-<div><h3>${esc(s.name)}</h3><div>${esc(s.level)} · ${esc(s.cls)}</div><div style="font-size:11px;margin-top:5px">${esc(s.school)}</div></div></div>
-<div class="stats">
-<div class="stat"><span>Total Classes</span><strong>${l.length}</strong></div>
-<div class="stat"><span>Completed Chapters</span><strong>${c.filter(x=>x.status==='Completed').length}</strong></div>
-<div class="stat"><span>Attendance</span><strong>${a.length}</strong></div>
-<div class="stat"><span>Fees Paid</span><strong>৳${f.reduce((x,y)=>x+Number(y.amount||0),0)}</strong></div>
+<button onclick="saveClass()">Save Class</button>
+<button class="secondary" onclick="resetClass()">Reset</button>
 </div>
-<h3>Personal Information</h3>
-<p>Phone: ${esc(s.phone)} | Guardian: ${esc(s.guardian)}</p>
-<p>Notes: ${esc(s.notes)}</p>
-${panel('Chapter Progress',table(c,['subject','chapter','status']))}
-${panel('Teaching History',table(l,['date','subject','chapter','duration']))}
-${panel('Exam Results',table(e,['name','date','subject','mark','total']))}
-${panel('Attendance History',table(a,['date','status']))}
-${panel('Fee History',table(f,['date','month','amount','method']))}
-${panel('Homework History',table(h,['date','task','due','status']))}
-<div class="actions"><button class="btn green" onclick="downloadStudentPDF('${s.id}')">↓ Download Study Tracking PDF</button><button class="btn gray" onclick="$('profilePanel').innerHTML=''">Close Profile</button></div>
-</div>`;
-$('profilePanel').scrollIntoView({behavior:'smooth'});
+</div>
+<div class="card">
+<h3 class="section-title">ক্লাসের তালিকা</h3>
+${table(['Date','Type','Student/Batch','Subject','Chapter','Duration','Action'],
+logs.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>
+`<tr><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.person)}</td><td>${esc(x.subject)}</td><td>${esc(x.chapter)}</td><td>${esc(x.duration)} min</td><td>${btnDel('logs',x.id)}</td></tr>`
+))}
+</div>
+`);
 }
 
-/* PREMIUM STUDENT PDF */
-function downloadStudentPDF(id){
-const s=students.find(x=>x.id===id);if(!s)return;
-const l=logs.filter(x=>x.person===s.name),c=chapters.filter(x=>x.person===s.name),e=exams.filter(x=>x.person===s.name),a=attendance.filter(x=>x.student===s.name),f=fees.filter(x=>x.student===s.name),h=homework.filter(x=>x.person===s.name);
-const completed=c.filter(x=>x.status==='Completed').length,totalFees=f.reduce((n,x)=>n+Number(x.amount||0),0),present=a.filter(x=>x.status==='Present').length;
-const percent=a.length?Math.round(present/a.length*100):0;
-const w=window.open('','_blank');if(!w)return alert('Allow popups to generate PDF');
-const rows=(arr,keys)=>arr.length?arr.map(x=>'<tr>'+keys.map(k=>'<td>'+esc(x[k]??'')+'</td>').join('')+'</tr>').join(''):`<tr><td colspan="${keys.length}" class="empty">No records available</td></tr>`;
-const section=(title,heads,data,keys)=>`<section class="sec"><h2>${title}</h2><table><thead><tr>${heads.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${rows(data,keys)}</tbody></table></section>`;
-w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(s.name)} Academic Report</title>
+function updateClassSubjects(){
+$('cSubject').innerHTML=options(subjects[$('cLevel').value]);
+}
+
+function resetClass(){
+['cChapter','cLesson','cHomework','cNotes'].forEach(x=>$(x).value='');
+$('cDate').value=today();
+$('cDuration').value=60;
+}
+
+function saveClass(){
+let person=$('cPerson').value;
+if(!person)return alert('আগে Student অথবা Batch যোগ করুন।');
+
+logs.push({
+id:uid(),date:$('cDate').value,type:$('cType').value,
+level:$('cLevel').value,person,subject:$('cSubject').value,
+chapter:$('cChapter').value,time:$('cTime').value,
+duration:Number($('cDuration').value)||60,
+lesson:$('cLesson').value,homework:$('cHomework').value,
+notes:$('cNotes').value
+});
+saveAll();
+}
+
+/* Students */
+function renderStudents(){
+shell('students',`
+<div class="card">
+<h3 class="section-title">নতুন Student যোগ করুন</h3>
+<div class="formgrid">
+<div class="field"><label>Name</label><input id="sName"></div>
+<div class="field"><label>Level</label><select id="sLevel">${options(['SSC','HSC'])}</select></div>
+<div class="field"><label>Class</label><select id="sClass">${options(['9','10','11','12'])}</select></div>
+<div class="field"><label>School / College</label><input id="sSchool"></div>
+<div class="field"><label>Phone</label><input id="sPhone"></div>
+<div class="field"><label>Guardian</label><input id="sGuardian"></div>
+<div class="field"><label>Notes</label><input id="sNotes"></div>
+</div>
+<div class="actions"><button onclick="saveStudent()">Add Student</button></div>
+</div>
+<div class="card">
+<h3 class="section-title">Student Profiles</h3>
+${students.map(s=>`
+<div class="profile">
+<h3>${esc(s.name)} <span class="tag">${esc(s.level)} | Class ${esc(s.cls)}</span></h3>
+<p class="muted">${esc(s.school)} · ${esc(s.phone)} · Guardian: ${esc(s.guardian)}</p>
+<p>${esc(s.notes)}</p>
+<div class="actions">
+<button class="secondary small" onclick="studentReport('${esc(s.id)}')">Study Progress PDF</button>
+<button class="danger small" onclick="deleteStudent('${esc(s.id)}')">Delete Student</button>
+</div>
+</div>`).join('')||'<p class="empty">এখনো Student যোগ করা হয়নি।</p>'}
+</div>
+`);
+}
+
+function saveStudent(){
+let name=$('sName').value.trim();
+if(!name)return alert('Student-এর নাম লিখুন।');
+
+students.push({
+id:uid(),name,level:$('sLevel').value,
+cls:$('sClass').value,school:$('sSchool').value,
+phone:$('sPhone').value,guardian:$('sGuardian').value,
+notes:$('sNotes').value
+});
+saveAll();
+}
+
+function deleteStudent(id){
+let s=students.find(x=>x.id===id);
+if(!s)return;
+if(!confirm(`"${s.name}"-কে Student list থেকে মুছবেন? পুরোনো ক্লাস/ফি/রেকর্ড অক্ষত থাকবে।`))return;
+students=students.filter(x=>x.id!==id);
+saveAll();
+}
+
+function studentReport(id){
+let s=students.find(x=>x.id===id);
+if(!s)return;
+
+let l=logs.filter(x=>x.person===s.name);
+let ch=chapterStates.filter(x=>x.person===s.name);
+let ex=exams.filter(x=>x.person===s.name);
+let att=attendance.filter(x=>x.student===s.name);
+let hw=homework.filter(x=>x.person===s.name);
+
+let doc=`<!doctype html><html><head><meta charset="utf-8">
+<title>${esc(s.name)} - Study Report</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#eef2f8;color:#263650;font-family:Arial,sans-serif}
-.report{max-width:850px;margin:25px auto;background:white;box-shadow:0 5px 30px #152b5015}
-.cover{background:linear-gradient(130deg,#101d3a,#2855a0);color:white;padding:42px 30px;text-align:center}
-.cover h1{font-size:30px;margin:0;letter-spacing:1px}.cover p{color:#dce7ff;font-size:12px;margin:9px}
-.cover h2{margin-top:30px;font-size:23px;letter-spacing:1px}
-.content{padding:30px}
-.student-card{background:#f3f6fc;border:1px solid #e0e7f2;border-radius:13px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.info label{display:block;color:#8491a7;font-size:10px;margin-bottom:5px}.info strong{font-size:13px;color:#263b60}
-.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
-.metric{background:#f2f6ff;border-radius:10px;padding:15px 7px;text-align:center}
-.metric strong{display:block;font-size:21px;color:#285bc0}.metric span{font-size:10px;color:#64748b}
-.sec{margin-top:28px;break-inside:avoid}.sec h2{font-size:15px;color:#1d3765;border-bottom:2px solid #3568e8;padding-bottom:9px}
-table{width:100%;border-collapse:collapse;font-size:10px}
-th{background:#eaf0fc;color:#29477d;text-align:left}
-td,th{border:1px solid #e1e6ef;padding:9px 7px}
-tr{break-inside:avoid}.empty{text-align:center;color:#8792a6;padding:15px}
-.footer{margin-top:35px;padding:20px;border-top:1px solid #e1e6ef;text-align:center;color:#8792a6;font-size:10px;line-height:1.8}
-.print{text-align:center;padding:16px;background:#f3f6fc}
-.print button{background:#285bc0;color:white;border:0;border-radius:8px;padding:12px 22px;font-weight:bold}
-@page{size:A4;margin:13mm}
-@media print{body{background:white}.report{margin:0;box-shadow:none;max-width:none}.print{display:none}.cover,.metric,.student-card,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-@media(max-width:600px){.content{padding:15px}.summary{grid-template-columns:repeat(2,1fr)}.cover{padding:30px 15px}}
+body{font:14px Georgia,serif;margin:35px;color:#172033}
+h1,h2{text-align:center}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+td,th{border:1px solid #aaa;padding:7px;text-align:left}
+button{padding:10px 15px}
+@media print{button{display:none}}
 </style></head><body>
-<div class="report">
-<div class="cover"><h1>SHANTO MEDEDU</h1><p>ACADEMIC AND ADMISSION CARE</p><p>01793-096588 | 01518-905527</p><h2>STUDENT ACADEMIC REPORT</h2><p>STUDY TRACKING & PERFORMANCE SUMMARY</p></div>
-<div class="content">
-<h2 style="color:#1d3765">Student Information</h2>
-<div class="student-card">
-<div class="info"><label>STUDENT NAME</label><strong>${esc(s.name)}</strong></div>
-<div class="info"><label>ACADEMIC LEVEL</label><strong>${esc(s.level)}</strong></div>
-<div class="info"><label>CLASS / YEAR</label><strong>${esc(s.cls)}</strong></div>
-<div class="info"><label>INSTITUTION</label><strong>${esc(s.school)}</strong></div>
-<div class="info"><label>STUDENT PHONE</label><strong>${esc(s.phone)}</strong></div>
-<div class="info"><label>GUARDIAN PHONE</label><strong>${esc(s.guardian)}</strong></div>
-</div>
-<div class="summary">
-<div class="metric"><strong>${l.length}</strong><span>TOTAL CLASSES</span></div>
-<div class="metric"><strong>${completed}/${c.length}</strong><span>CHAPTERS DONE</span></div>
-<div class="metric"><strong>${percent}%</strong><span>ATTENDANCE</span></div>
-<div class="metric"><strong>৳${totalFees}</strong><span>FEES PAID</span></div>
-</div>
-${section('01. Chapter Progress',['Subject','Chapter','Status'],c,['subject','chapter','status'])}
-${section('02. Teaching History',['Date','Subject','Chapter','Duration'],l,['date','subject','chapter','duration'])}
-${section('03. Examination Results',['Exam','Date','Subject','Marks','Total'],e,['name','date','subject','mark','total'])}
-${section('04. Attendance Record',['Date','Status'],a,['date','status'])}
-${section('05. Fee Payment History',['Date','Month','Amount','Method'],f,['date','month','amount','method'])}
-${section('06. Homework Record',['Date','Task','Due Date','Status'],h,['date','task','due','status'])}
-<div class="footer"><b>SHANTO MEDEDU</b><br>Academic and Admission Care<br>Report Generated: ${today()}<br>Generated from the student's academic records</div>
-</div></div><div class="print"><button onclick="window.print()">Print / Save as PDF</button></div></body></html>`);
+<h1>Shanto MedEdu</h1>
+<h2>Individual Academic Progress Report</h2>
+<p><b>Name:</b> ${esc(s.name)} &nbsp; <b>Level:</b> ${esc(s.level)} &nbsp; <b>Class:</b> ${esc(s.cls)}</p>
+<p><b>Institution:</b> ${esc(s.school)} &nbsp; <b>Phone:</b> ${esc(s.phone)}</p>
+<h3>Class History (${l.length})</h3>
+<table><tr><th>Date</th><th>Subject</th><th>Chapter</th><th>Lesson</th><th>Homework</th></tr>
+${l.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.subject)}</td><td>${esc(x.chapter)}</td><td>${esc(x.lesson)}</td><td>${esc(x.homework)}</td></tr>`).join('')}
+</table>
+<h3>Chapter Progress</h3>
+<table><tr><th>Subject</th><th>Chapter</th><th>Status</th></tr>
+${ch.map(x=>`<tr><td>${esc(x.subject)}</td><td>${esc(x.chapter)}</td><td>${esc(x.status)}</td></tr>`).join('')}
+</table>
+<h3>Exams</h3>
+<table><tr><th>Exam</th><th>Date</th><th>Subject</th><th>Marks</th></tr>
+${ex.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.date)}</td><td>${esc(x.subject)}</td><td>${esc(x.mark??'-')} / ${esc(x.total)}</td></tr>`).join('')}
+</table>
+<h3>Attendance</h3>
+<p>Records: ${att.length}, Present: ${att.filter(x=>x.status==='Present').length}, Absent: ${att.filter(x=>x.status==='Absent').length}</p>
+<h3>Homework</h3>
+<p>Total: ${hw.length}, Completed: ${hw.filter(x=>x.status==='Done').length}</p>
+<p style="margin-top:35px">Generated: ${today()}</p>
+<button onclick="window.print()">Print / Save as PDF</button>
+</body></html>`;
+
+let w=window.open('','_blank');
+if(!w){alert('Popup blocked হয়েছে। Browser settings থেকে popup allow করুন।');return}
+w.document.write(doc);
 w.document.close();
 }
 
-/* BATCHES */
+/* Batches */
 function renderBatches(){
-page('batches').innerHTML=heading('Batch Management','Organise your teaching batches')+
-panel('Create New Batch',`
-${input('bName','Batch Name')}
-<div class="grid">${select('bLevel','Level',levelOpts())}${select('bSubject','Subject',subjectOpts('SSC'))}</div>
-${input('bTime','Class Time','time','17:00')}${area('bNotes','Notes')}
-<button class="btn green" onclick="addBatch()">Save Batch</button>`)+panel('Batch Directory',table(batches,['name','level','subject','time']));
-$('bLevel').onchange=()=>$('bSubject').innerHTML=subjectOpts(val('bLevel'));
+shell('batches',`
+<div class="card">
+<h3 class="section-title">Batch যোগ করুন</h3>
+<div class="formgrid">
+<div class="field"><label>Batch Name</label><input id="bName"></div>
+<div class="field"><label>Level</label><select id="bLevel">${options(['SSC','HSC'])}</select></div>
+<div class="field"><label>Subject</label><select id="bSubject">${options(subjects.SSC)}</select></div>
+<div class="field"><label>Time</label><input id="bTime" type="time"></div>
+</div>
+<div class="actions"><button onclick="saveBatch()">Save Batch</button></div>
+</div>
+<div class="card">
+${table(['Batch','Level','Subject','Time','Action'],
+batches.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.level)}</td><td>${esc(x.subject)}</td><td>${esc(x.time)}</td><td>${btnDel('batches',x.id)}</td></tr>`))}
+</div>
+`);
 }
-function addBatch(){if(!val('bName'))return alert('Enter batch name');batches.push({id:uid(),name:val('bName'),level:val('bLevel'),subject:val('bSubject'),time:val('bTime'),notes:val('bNotes')});saveAll();renderBatches()}
 
-/* CHAPTERS */
+function saveBatch(){
+let name=$('bName').value.trim();
+if(!name)return alert('Batch name লিখুন');
+batches.push({id:uid(),name,level:$('bLevel').value,subject:$('bSubject').value,time:$('bTime').value});
+saveAll();
+}
+
+/* Chapters */
 function renderChapters(){
-page('chapters').innerHTML=heading('Chapter Tracking','Track subject-wise academic progress')+
-panel('Update Chapter Progress',`
-<div class="grid">
-${select('chLevel','Level',levelOpts())}
-${studentSelect('chStudent','Student')}
-${select('chSubject','Subject',subjectOpts('SSC'))}
-${select('chChapter','Chapter',opts(chapterList('SSC','Physics')))}
-${select('chStatus','Status',opts(['Not Started','In Progress','Completed']))}
-</div><button class="btn green" onclick="saveChapter()">Save Progress</button>`)+panel('Chapter Records',table(chapters,['person','level','subject','chapter','status']));
-$('chLevel').onchange=()=>{$('chSubject').innerHTML=subjectOpts(val('chLevel'));updateChList()};
-$('chSubject').onchange=updateChList;updateChList();
+shell('chapters',`
+<div class="card">
+<h3 class="section-title">Chapter Progress Update</h3>
+<div class="formgrid">
+<div class="field"><label>Student</label><select id="chPerson">${studentOptions()}</select></div>
+<div class="field"><label>Level</label><select id="chLevel" onchange="updateChapterOptions()">${options(['SSC','HSC'])}</select></div>
+<div class="field"><label>Subject</label><select id="chSubject" onchange="updateChapterOptions()">${options(subjects.SSC)}</select></div>
+<div class="field"><label>Chapter</label><select id="chChapter">${options(chapters.SSC.Physics)}</select></div>
+<div class="field"><label>Status</label><select id="chStatus">${options(['Not Started','Running','Completed'])}</select></div>
+<div class="field"><label>Sessions</label><input id="chSessions" type="number" min="0" value="1"></div>
+</div>
+<div class="actions"><button onclick="saveChapter()">Save Progress</button></div>
+</div>
+<div class="card">
+${table(['Student','Level','Subject','Chapter','Status','Sessions','Action'],
+chapterStates.map(x=>`<tr><td>${esc(x.person)}</td><td>${esc(x.level)}</td><td>${esc(x.subject)}</td><td>${esc(x.chapter)}</td><td>${esc(x.status)}</td><td>${esc(x.sessions)}</td><td>${btnDel('chapterStates',x.id)}</td></tr>`))}
+</div>
+`);
 }
-function updateChList(){$('chChapter').innerHTML=opts(chapterList(val('chLevel'),val('chSubject')))}
+
+function updateChapterOptions(){
+let l=$('chLevel').value;
+let s=$('chSubject').value;
+$('chSubject').innerHTML=options(subjects[l],s);
+s=$('chSubject').value;
+$('chChapter').innerHTML=options(chapters[l]?.[s]||[]);
+}
+
 function saveChapter(){
-if(!val('chStudent'))return alert('Select student');
-let x={id:uid(),level:val('chLevel'),person:val('chStudent'),subject:val('chSubject'),chapter:val('chChapter'),status:val('chStatus')};
-let old=chapters.find(y=>y.person===x.person&&y.level===x.level&&y.subject===x.subject&&y.chapter===x.chapter);
-if(old)old.status=x.status;else chapters.push(x);
-saveAll();renderChapters();
+let person=$('chPerson').value;
+if(!person)return alert('Student যোগ করুন');
+
+let x={
+id:uid(),level:$('chLevel').value,person,
+subject:$('chSubject').value,chapter:$('chChapter').value,
+status:$('chStatus').value,sessions:Number($('chSessions').value)||0
+};
+
+let old=chapterStates.find(y=>y.person===x.person&&y.subject===x.subject&&y.chapter===x.chapter);
+
+if(old){
+old.status=x.status;
+old.sessions=x.sessions;
+}else{
+chapterStates.push(x);
+}
+saveAll();
 }
 
-/* EXAMS */
+/* Exams */
 function renderExams(){
-page('exams').innerHTML=heading('Exam Management','Create examinations and record student results')+
-panel('Add Examination',`
-<div class="grid">
-${input('eName','Exam Name')}${input('eDate','Exam Date','date',today())}
-${studentSelect('eStudent','Student')}${select('eLevel','Level',levelOpts())}
-${select('eSubject','Subject',subjectOpts('SSC'))}
-${input('eTotal','Total Marks','number','100')}${input('ePass','Pass Marks','number','33')}
-${input('eMark','Obtained Marks','number')}
-</div>${field('Question Paper Upload','<input id="eFile" type="file" accept=".jpg,.jpeg,.png,.pdf,.docx">')}
-${area('eNotes','Notes')}
-<button class="btn green" onclick="addExam()">Save Exam</button>`)+panel('Examination History',table(exams,['name','date','person','subject','total','mark']));
-$('eLevel').onchange=()=>$('eSubject').innerHTML=subjectOpts(val('eLevel'));
+shell('exams',`
+<div class="card">
+<h3 class="section-title">Exam Record</h3>
+<div class="formgrid">
+<div class="field"><label>Exam Name</label><input id="eName"></div>
+<div class="field"><label>Date</label><input id="eDate" type="date" value="${today()}"></div>
+<div class="field"><label>Student</label><select id="eStudent" onchange="syncExamLevel()">${studentOptions()}</select></div>
+<div class="field"><label>Level</label><select id="eLevel" onchange="updateExamSubjects()">${options(['SSC','HSC'])}</select></div>
+<div class="field"><label>Subject</label><select id="eSubject">${options(subjects.SSC)}</select></div>
+<div class="field"><label>Total Marks</label><input id="eTotal" type="number" min="1" value="100"></div>
+<div class="field"><label>Obtained Marks</label><input id="eMark" type="number" min="0"></div>
+<div class="field"><label>Pass Marks</label><input id="ePass" type="number" min="0" value="33"></div>
+<div class="field"><label>Question Paper (JPG/PNG/PDF/DOCX, max 1MB)</label><input id="eFile" type="file" accept=".jpg,.jpeg,.png,.pdf,.docx"></div>
+<div class="field"><label>Notes</label><input id="eNotes"></div>
+</div>
+<div class="actions"><button onclick="saveExam()">Save Exam</button></div>
+</div>
+<div class="card">
+${table(['Exam','Date','Student','Subject','Marks','File','Action'],
+exams.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.date)}</td><td>${esc(x.person)}</td><td>${esc(x.subject)}</td><td>${esc(x.mark??'-')} / ${esc(x.total)}</td><td>${esc(x.fileName||'')}</td><td>${btnDel('exams',x.id)}</td></tr>`))}
+</div>
+`);
 }
-function addExam(){
-let file=$('eFile').files[0],x={id:uid(),name:val('eName'),date:val('eDate'),person:val('eStudent'),level:val('eLevel'),subject:val('eSubject'),total:val('eTotal'),pass:val('ePass'),mark:val('eMark'),fileName:file?.name||'',notes:val('eNotes')};
-if(!x.name)return alert('Enter exam name');
+
+function syncExamLevel(){
+let s=students.find(x=>x.name===$('eStudent').value);
+if(s){
+$('eLevel').value=s.level;
+updateExamSubjects();
+}
+}
+
+function updateExamSubjects(){
+$('eSubject').innerHTML=options(subjects[$('eLevel').value]);
+}
+
+async function saveExam(){
+let file=$('eFile').files[0];
+
+if(file&&file.size>1024*1024)
+return alert('ফাইল 1MB-এর কম হতে হবে।');
+
+let fileData='';
+
 if(file){
-if(file.size>5*1024*1024)return alert('Please upload a file smaller than 5 MB');
-let r=new FileReader();r.onload=()=>{x.fileData=r.result;exams.push(x);saveAll();renderExams()};r.readAsDataURL(file);
-}else{exams.push(x);saveAll();renderExams()}
+fileData=await new Promise((res,rej)=>{
+let r=new FileReader();
+r.onload=()=>res(r.result);
+r.onerror=rej;
+r.readAsDataURL(file);
+});
 }
 
-/* ATTENDANCE */
+let total=Number($('eTotal').value);
+let mark=$('eMark').value===''?null:Number($('eMark').value);
+
+if(!total||total<1||(mark!==null&&(mark<0||mark>total)))
+return alert('Marks সঠিকভাবে দিন।');
+
+exams.push({
+id:uid(),name:$('eName').value,date:$('eDate').value,
+person:$('eStudent').value,subject:$('eSubject').value,
+total,pass:Number($('ePass').value)||0,mark,
+fileName:file?.name||'',fileData,notes:$('eNotes').value
+});
+
+try{saveAll()}catch(e){alert('Storage পূর্ণ হতে পারে। Backup নিন এবং ছোট ফাইল ব্যবহার করুন।')}
+}
+
+/* Attendance */
 function renderAttendance(){
-page('attendance').innerHTML=heading('Attendance','Record student attendance')+
-panel('Mark Attendance',`${input('aDate','Date','date',today())}${studentSelect('aStudent','Student')}${select('aStatus','Status',opts(['Present','Absent','Late','Excused']))}<button class="btn green" onclick="saveAttendance()">Save Attendance</button>`)+panel('Attendance History',table(attendance,['date','student','status']));
+shell('attendance',`
+<div class="card">
+<h3 class="section-title">Attendance</h3>
+<div class="formgrid">
+<div class="field"><label>Date</label><input id="aDate" type="date" value="${today()}"></div>
+<div class="field"><label>Student</label><select id="aStudent">${studentOptions()}</select></div>
+<div class="field"><label>Status</label><select id="aStatus">${options(['Present','Absent','Late','Leave'])}</select></div>
+</div>
+<div class="actions"><button onclick="saveAttendance()">Save Attendance</button></div>
+</div>
+<div class="card">
+${table(['Date','Student','Status','Action'],
+attendance.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.student)}</td><td>${esc(x.status)}</td><td>${btnDel('attendance',x.id)}</td></tr>`))}
+</div>
+`);
 }
-function saveAttendance(){if(!val('aStudent'))return alert('Select student');attendance.push({id:uid(),date:val('aDate'),student:val('aStudent'),status:val('aStatus')});saveAll();renderAttendance()}
 
-/* FEES */
+function saveAttendance(){
+if(!$('aStudent').value)return alert('Student যোগ করুন');
+attendance.push({id:uid(),date:$('aDate').value,student:$('aStudent').value,status:$('aStatus').value});
+saveAll();
+}
+
+/* Fees */
 function renderFees(){
-page('fees').innerHTML=heading('Tuition Fees','Manage monthly payments and income')+
-panel('Record Payment',`<div class="grid">${input('fDate','Payment Date','date',today())}${studentSelect('fStudent','Student')}${input('fAmount','Amount (৳)','number')}${select('fMonth','Month',opts(['January','February','March','April','May','June','July','August','September','October','November','December']))}${select('fMethod','Payment Method',opts(['Cash','bKash','Nagad','Rocket','Bank']))}</div>${area('fNote','Note')}<button class="btn green" onclick="saveFee()">Save Payment</button>`)+panel('Payment History',table(fees,['date','student','amount','month','method']))+panel('Total Fees Received',`<h2>৳ ${fees.reduce((a,b)=>a+Number(b.amount||0),0)}</h2>`);
+shell('fees',`
+<div class="card">
+<h3 class="section-title">Fee Collection</h3>
+<div class="formgrid">
+<div class="field"><label>Date</label><input id="fDate" type="date" value="${today()}"></div>
+<div class="field"><label>Student</label><select id="fStudent">${studentOptions()}</select></div>
+<div class="field"><label>Amount (৳)</label><input id="fAmount" type="number" min="1"></div>
+<div class="field"><label>Month</label><input id="fMonth" type="month"></div>
+<div class="field"><label>Method</label><select id="fMethod">${options(['Cash','bKash','Nagad','Bank'])}</select></div>
+<div class="field"><label>Note</label><input id="fNote"></div>
+</div>
+<div class="actions"><button onclick="saveFee()">Save Fee</button></div>
+</div>
+<div class="card">
+${table(['Date','Student','Month','Amount','Method','Action'],
+fees.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.student)}</td><td>${esc(x.month)}</td><td>${esc(x.amount)} ৳</td><td>${esc(x.method)}</td><td>${btnDel('fees',x.id)}</td></tr>`))}
+</div>
+`);
 }
-function saveFee(){if(!val('fStudent')||!val('fAmount'))return alert('Student and amount required');fees.push({id:uid(),date:val('fDate'),student:val('fStudent'),amount:val('fAmount'),month:val('fMonth'),method:val('fMethod'),note:val('fNote')});saveAll();renderFees()}
 
-/* HOMEWORK */
+function saveFee(){
+let amount=Number($('fAmount').value);
+if(!$('fStudent').value||amount<=0)return alert('Student ও সঠিক Amount দিন');
+
+fees.push({
+id:uid(),date:$('fDate').value,student:$('fStudent').value,
+amount,month:$('fMonth').value,method:$('fMethod').value,
+note:$('fNote').value
+});
+saveAll();
+}
+
+/* Homework */
 function renderHomework(){
-page('homework').innerHTML=heading('Homework','Assign and monitor homework')+
-panel('Assign Homework',`${input('hDate','Date','date',today())}${studentSelect('hStudent','Student')}${input('hDue','Due Date','date')}${area('hTask','Homework Details')}${select('hStatus','Status',opts(['Pending','Completed']))}<button class="btn green" onclick="saveHomework()">Save Homework</button>`)+panel('Homework Records',table(homework,['date','person','task','due','status']));
+shell('homework',`
+<div class="card">
+<h3 class="section-title">Homework</h3>
+<div class="formgrid">
+<div class="field"><label>Date</label><input id="hDate" type="date" value="${today()}"></div>
+<div class="field"><label>Student</label><select id="hPerson">${studentOptions()}</select></div>
+<div class="field"><label>Due Date</label><input id="hDue" type="date"></div>
+<div class="field"><label>Task</label><input id="hTask"></div>
+</div>
+<div class="actions"><button onclick="saveHomework()">Save Homework</button></div>
+</div>
+<div class="card">
+${table(['Date','Student','Task','Due','Status','Action'],
+homework.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.person)}</td><td>${esc(x.task)}</td><td>${esc(x.due)}</td><td>${esc(x.status)} <button class="secondary small" onclick="toggleHomework('${esc(x.id)}')">Toggle</button></td><td>${btnDel('homework',x.id)}</td></tr>`))}
+</div>
+`);
 }
-function saveHomework(){if(!val('hStudent')||!val('hTask'))return alert('Student and task required');homework.push({id:uid(),date:val('hDate'),person:val('hStudent'),due:val('hDue'),task:val('hTask'),status:val('hStatus')});saveAll();renderHomework()}
 
-/* ROUTINE */
+function saveHomework(){
+if(!$('hPerson').value||!$('hTask').value.trim())
+return alert('Student ও Homework লিখুন');
+
+homework.push({
+id:uid(),date:$('hDate').value,person:$('hPerson').value,
+due:$('hDue').value,task:$('hTask').value,status:'Pending'
+});
+saveAll();
+}
+
+function toggleHomework(id){
+let x=homework.find(x=>x.id===id);
+if(x){
+x.status=x.status==='Done'?'Pending':'Done';
+saveAll();
+}
+}
+
+/* Routine */
 function renderRoutine(){
-page('routine').innerHTML=heading('Class Routine','Manage weekly teaching schedules')+
-panel('Add Routine',`${select('rDay','Day',opts(['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday']))}${input('rTime','Time','time','17:00')}${select('rStudent','Student / Batch',`<option value="">Select</option>${opts(names())}${opts(batches.map(x=>x.name))}`)}<div class="grid">${select('rLevel','Level',levelOpts())}${select('rSubject','Subject',subjectOpts('SSC'))}</div><button class="btn green" onclick="saveRoutine()">Save Routine</button>`)+panel('Weekly Schedule',table(routine,['day','time','person','level','subject']));
-$('rLevel').onchange=()=>$('rSubject').innerHTML=subjectOpts(val('rLevel'));
+shell('routine',`
+<div class="card">
+<h3 class="section-title">Weekly Routine</h3>
+<div class="formgrid">
+<div class="field"><label>Day</label><select id="rDay">${options(['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'])}</select></div>
+<div class="field"><label>Time</label><input id="rTime" type="time"></div>
+<div class="field"><label>Student / Batch</label><select id="rPerson">${studentOptions()}${batches.map(b=>`<option value="${esc(b.name)}">${esc(b.name)} (Batch)</option>`).join('')}</select></div>
+<div class="field"><label>Level</label><select id="rLevel">${options(['SSC','HSC'])}</select></div>
+<div class="field"><label>Subject</label><select id="rSubject">${options(subjects.SSC)}</select></div>
+</div>
+<div class="actions"><button onclick="saveRoutine()">Add Routine</button></div>
+</div>
+<div class="card">
+${table(['Day','Time','Student/Batch','Level','Subject','Action'],
+routine.map(x=>`<tr><td>${esc(x.day)}</td><td>${esc(x.time)}</td><td>${esc(x.person)}</td><td>${esc(x.level)}</td><td>${esc(x.subject)}</td><td>${btnDel('routine',x.id)}</td></tr>`))}
+</div>
+`);
 }
-function saveRoutine(){if(!val('rStudent'))return alert('Select student or batch');routine.push({id:uid(),day:val('rDay'),time:val('rTime'),person:val('rStudent'),level:val('rLevel'),subject:val('rSubject')});saveAll();renderRoutine()}
 
-/* REPORTS */
+function saveRoutine(){
+if(!$('rPerson').value)return alert('Student বা Batch যোগ করুন');
+
+routine.push({
+id:uid(),day:$('rDay').value,time:$('rTime').value,
+person:$('rPerson').value,level:$('rLevel').value,
+subject:$('rSubject').value
+});
+saveAll();
+}
+
+/* Reports & Expenses */
 function renderReports(){
-let m=today().slice(0,7),ml=logs.filter(x=>x.date?.startsWith(m)),mf=fees.filter(x=>x.date?.startsWith(m)),me=expenses.filter(x=>x.date?.startsWith(m));
-let income=mf.reduce((a,b)=>a+Number(b.amount||0),0),cost=me.reduce((a,b)=>a+Number(b.amount||0),0);
-page('reports').innerHTML=heading('Reports & Finance','Monthly teaching and financial overview')+
-`<div class="stats"><div class="stat"><span>This Month Classes</span><strong>${ml.length}</strong></div><div class="stat"><span>Fees Received</span><strong>৳${income}</strong></div><div class="stat"><span>Expenses</span><strong>৳${cost}</strong></div><div class="stat"><span>Net Balance</span><strong>৳${income-cost}</strong></div></div>`+
-panel('Add Expense',`${input('xDate','Date','date',today())}${select('xType','Category',opts(['Transport','Food','Books','Teaching Materials','Other']))}${input('xAmount','Amount','number')}${input('xDesc','Description')}<button class="btn green" onclick="saveExpense()">Save Expense</button>`)+panel('Expense History',table(expenses,['date','type','amount','desc']))+`<button class="btn" onclick="window.print()">Print Report</button>`;
-}
-function saveExpense(){if(!val('xAmount'))return alert('Amount required');expenses.push({id:uid(),date:val('xDate'),type:val('xType'),amount:val('xAmount'),desc:val('xDesc')});saveAll();renderReports()}
+let income=fees.reduce((a,x)=>a+(Number(x.amount)||0),0);
+let cost=expenses.reduce((a,x)=>a+(Number(x.amount)||0),0);
 
-/* CALENDAR */
+shell('reports',`
+<div class="grid">
+<div class="card"><div class="muted">Total Fee Collected</div><div class="stat">${income} ৳</div></div>
+<div class="card"><div class="muted">Total Expenses</div><div class="stat">${cost} ৳</div></div>
+<div class="card"><div class="muted">Net Balance</div><div class="stat">${income-cost} ৳</div></div>
+</div>
+<div class="card">
+<h3 class="section-title">Add Expense</h3>
+<div class="formgrid">
+<div class="field"><label>Date</label><input id="xDate" type="date" value="${today()}"></div>
+<div class="field"><label>Type</label><select id="xType">${options(['Teaching Materials','Transport','Food','Other'])}</select></div>
+<div class="field"><label>Amount</label><input id="xAmount" type="number" min="1"></div>
+<div class="field"><label>Description</label><input id="xDesc"></div>
+</div>
+<div class="actions"><button onclick="saveExpense()">Save Expense</button></div>
+</div>
+<div class="card">
+${table(['Date','Type','Amount','Description','Action'],
+expenses.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.amount)} ৳</td><td>${esc(x.desc)}</td><td>${btnDel('expenses',x.id)}</td></tr>`))}
+</div>
+`);
+}
+
+function saveExpense(){
+let amount=Number($('xAmount').value);
+if(amount<=0)return alert('সঠিক Amount দিন');
+
+expenses.push({
+id:uid(),date:$('xDate').value,type:$('xType').value,
+amount,desc:$('xDesc').value
+});
+saveAll();
+}
+
+/* Calendar */
 function renderCalendar(){
-page('calendar').innerHTML=heading('Teaching Calendar','View classes by month')+panel('Monthly Class History',`${input('calMonth','Select Month','month',today().slice(0,7))}<div id="calList"></div>`);
-$('calMonth').onchange=showCalendar;showCalendar();
-}
-function showCalendar(){let m=val('calMonth');$('calList').innerHTML=table(logs.filter(x=>x.date?.startsWith(m)).sort((a,b)=>a.date.localeCompare(b.date)),['date','person','type','subject','chapter'])}
+let first=new Date(year,month,1);
+let days=new Date(year,month+1,0).getDate();
 
-/* BACKUP */
+shell('calendar',`
+<div class="card">
+<div class="actions" style="justify-content:space-between">
+<button class="secondary" onclick="changeMonth(-1)">Previous</button>
+<h3>${first.toLocaleString('en',{month:'long'})} ${year}</h3>
+<button class="secondary" onclick="changeMonth(1)">Next</button>
+</div>
+${table(['Date','Classes','Exams','Homework Due'],
+Array.from({length:days},(_,i)=>{
+let d=`${year}-${String(month+1).padStart(2,'0')}-${String(i+1).padStart(2,'0')}`;
+return `<tr><td>${d}</td><td>${logs.filter(x=>x.date===d).length}</td><td>${exams.filter(x=>x.date===d).length}</td><td>${homework.filter(x=>x.due===d).length}</td></tr>`;
+}))}
+</div>
+`);
+}
+
+function changeMonth(n){
+month+=n;
+if(month<0){month=11;year--}
+if(month>11){month=0;year++}
+renderCalendar();
+}
+
+/* Backup */
 function renderBackup(){
-page('backup').innerHTML=heading('Backup & Restore','Keep your academic data safe')+
-panel('Download Full Backup',`<p class="muted">All student, class, exam, fee, attendance and other records will be saved in one JSON file.</p><button class="btn green" onclick="downloadBackup()">↓ Download Backup</button>`)+
-panel('Restore Backup',`<input id="backupFile" type="file" accept=".json"><button class="btn" onclick="restoreBackup()">Restore Data</button>`)+
-panel('Important Information',`<div class="notice">Your records are stored in this browser. Clear browser data may erase them. Download a backup regularly. GitHub Pages does not automatically sync your records between devices.</div>`);
+shell('backup',`
+<div class="card">
+<h3 class="section-title">Backup & Restore</h3>
+<p>সব তথ্য JSON ফাইলে ডাউনলোড করে রাখুন। নতুন ফোন বা Browser-এ Restore করলে আগের তথ্য ফিরে পাবেন।</p>
+<div class="actions">
+<button onclick="downloadBackup()">Download Backup</button>
+<label class="secondary" style="padding:10px 14px;border-radius:9px;cursor:pointer">
+Restore Backup
+<input type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)">
+</label>
+</div>
+<div class="notice">তথ্য এই Browser-এর local storage-এ থাকে। Website প্রকাশ করলেই অন্য device-এ তথ্য Sync হয় না।</div>
+<p class="muted">Exam file সংরক্ষণে Browser storage সীমাবদ্ধতা আছে। নিয়মিত Backup রাখুন।</p>
+</div>
+`);
 }
+
 function downloadBackup(){
-saveAll();let data={logs,students,exams,batches,chapters,attendance,fees,homework,routine,expenses};
+let data={};
+[...Object.values(KEY),...EXTRA].forEach(k=>data[k]=get(k));
+
 let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ShantoMedEdu_Backup_'+today()+'.json';a.click();URL.revokeObjectURL(a.href);
+let url=URL.createObjectURL(blob);
+let a=document.createElement('a');
+
+a.href=url;
+a.download='shanto-mededU-backup-'+today()+'.json';
+a.click();
+
+setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function restoreBackup(){
-let f=$('backupFile').files[0];if(!f)return alert('Select backup file');
-if(!confirm('Restore backup? Existing records will be replaced.'))return;
-let r=new FileReader();r.onload=()=>{
+
+function restoreBackup(e){
+let f=e.target.files[0];
+if(!f)return;
+
+let r=new FileReader();
+
+r.onload=()=>{
 try{
 let d=JSON.parse(r.result);
-logs=d.logs||[];students=d.students||[];exams=d.exams||[];batches=d.batches||[];chapters=d.chapters||[];
-attendance=d.attendance||[];fees=d.fees||[];homework=d.homework||[];routine=d.routine||[];expenses=d.expenses||[];
-saveAll();renderAll();alert('Backup restored successfully');
-}catch(e){alert('Invalid backup file')}
-};r.readAsText(f);
+
+[...Object.values(KEY),...EXTRA].forEach(k=>{
+if(Array.isArray(d[k]))set(k,d[k]);
+});
+
+location.reload();
+
+}catch(err){
+alert('Backup file সঠিক নয়।');
+}
+};
+
+r.readAsText(f);
 }
 
-/* INITIALISE */
-function renderAll(){
-renderDashboard();renderClasses();renderStudents();renderBatches();
-renderChapters();renderExams();renderAttendance();renderFees();
-renderHomework();renderRoutine();renderReports();renderCalendar();renderBackup();
-navigate(current);
-}
+/* IMPORTANT: সব Page Container তৈরি করা হচ্ছে */
+function init(){
+$('app').innerHTML=pageIds.map(id=>
+`<section id="page-${id}" class="page"></section>`
+).join('');
+
 navHTML();
-$('topDate').textContent=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
 renderAll();
+}
+
+function renderAll(){
+renderDashboard();
+renderClasses();
+renderStudents();
+renderBatches();
+renderChapters();
+renderExams();
+renderAttendance();
+renderFees();
+renderHomework();
+renderRoutine();
+renderReports();
+renderCalendar();
+renderBackup();
+
+pageIds.forEach(id=>{
+page(id).classList.toggle('active',id===current);
+});
+}
+
+init();
 </script>
 </body>
 </html>
+

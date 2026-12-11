@@ -1,7 +1,7 @@
 'use strict';
 
-const CACHE = 'shanto-mededu-shell-v2';
-const SHELL = ['./', './index.html', './exam.html', './manifest.webmanifest'];
+const CACHE = 'shanto-mededu-shell-v3';
+const SHELL = ['./', './index.html', './exam.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 const DB = 'shanto-mededu-pending-sync';
 const STORE = 'requests';
 

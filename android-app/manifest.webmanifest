@@ -1,0 +1,9 @@
+{
+  "name": "Shanto MedEdu",
+  "short_name": "MedEdu",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#10224a",
+  "orientation": "portrait"
+}

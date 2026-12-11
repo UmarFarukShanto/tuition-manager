@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shanto MedEdu - Online Exam</title>
+<style>
+:root{--navy:#0b2447;--navy2:#19376d;--orange:#e8710a;--bg:#f2f5fb;--card:#fff;--text:#16213a;--muted:#66728a;--line:#dfe5f1;--green:#16a34a;--red:#dc2626;--amber:#f59e0b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Bengali",sans-serif;font-size:16px;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:3px solid var(--orange)}
+header h1{margin:0;font-size:18px;letter-spacing:.2px}header h1 span{color:#ffb361;font-style:italic}
+header small{opacity:.8;display:block;font-size:12px}
+header button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:13px}
+main{max-width:760px;margin:0 auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom,0px))}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(11,36,71,.08)}
+h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--text)}
+textarea{min-height:170px;resize:vertical}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--orange);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:600;width:100%;margin-top:14px}
+.btn.sm{width:auto;margin:0;padding:9px 14px;font-size:14px}
+.btn.alt{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.green{background:var(--green)}
+.btn:disabled{opacity:.5}
+.tabs{display:flex;background:#e7ecf6;border-radius:10px;padding:4px;margin-bottom:12px}
+.tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:8px;color:var(--navy);font-weight:600}
+.tabs button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.muted{color:var(--muted);font-size:13px}
+.chip{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:#e8eefb;color:var(--navy);font-weight:600}
+.chip.g{background:#dcfce7;color:#166534}.chip.r{background:#fee2e2;color:#991b1b}.chip.o{background:#ffedd5;color:#9a3412}
+.err{background:#fee2e2;color:#991b1b;padding:10px 12px;border-radius:10px;margin-top:10px;font-size:14px}
+.ok{background:#dcfce7;color:#166534;padding:10px 12px;border-radius:10px;margin-top:10px;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.exam h3{margin:0 0 4px;font-size:17px;color:var(--navy)}
+.kv{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:13px;color:var(--muted)}
+/* exam taking */
+.topbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;gap:8px}
+.topbar .t{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;background:rgba(255,255,255,.14);padding:4px 12px;border-radius:8px}
+.timer.low{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.qhead{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:8px}
+.qtext{font-size:18px;line-height:1.55;white-space:pre-wrap;margin-bottom:14px;word-break:break-word}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:13px;margin-bottom:9px;font-size:16px;line-height:1.45;color:var(--text)}
+.opt .l{flex:0 0 28px;height:28px;border-radius:50%;background:#e8eefb;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.opt.sel{border-color:var(--orange);background:#fff7ed}.opt.sel .l{background:var(--orange);color:#fff}
+.nav{display:flex;gap:8px;margin-top:12px}
+.nav button{flex:1}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}
+.pal button{height:44px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:700;color:var(--muted)}
+.pal button.a{background:#dcfce7;border-color:#86efac;color:#166534}
+.pal button.r{background:#ffedd5;border-color:#fdba74;color:#9a3412}
+.pal button.c{outline:3px solid var(--navy)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin:8px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.banner{background:#fef3c7;color:#92400e;padding:8px 12px;font-size:13px;text-align:center}
+.banner.off{background:#fee2e2;color:#991b1b}
+.modal{position:fixed;inset:0;background:rgba(10,20,40,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:16px;padding:20px;max-width:420px;width:100%}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.stat{background:#f3f6fd;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.rev{border-top:1px solid var(--line);padding:12px 0}
+.rev .ok2{color:var(--green);font-weight:600}.rev .bad{color:var(--red);font-weight:600}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid #cbd5e1;border-top-color:var(--orange);border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+button,.btn{min-height:44px}
+.card{border-radius:16px;box-shadow:0 4px 18px rgba(15,23,42,.08)}
+.tabs button{border-radius:999px}
+progress{height:10px;accent-color:#15803d}
+.mist .no,.mist .yes,.mist .why{padding:10px 12px;border-radius:10px;margin-top:8px;color:#111827}
+.mist .no{background:#fee2e2}.mist .yes{background:#dcfce7}.mist .why{background:#e0f2fe}
+#app>select{width:100%;margin-bottom:12px}
+
+:root{--bg:#0b1326;--card:#142141;--text:#e6ecf8;--muted:#9fb0d0;--line:#263a66;color-scheme:dark}
+body{background:radial-gradient(circle at 10% 0,#e8821e26,transparent 40%),#0b1326;color:var(--text)}
+.card{border:1px solid var(--line)}h2,h3,label{color:var(--text)}
+input,select,textarea{background:#0f1a35;color:var(--text);border-color:var(--line)}
+.btn:not(.alt){background:linear-gradient(90deg,#e8821e,#f5a04a);color:#111827}
+.tabs button.on{background:#e8821e;color:#111827}
+.hero2{display:flex;gap:16px;align-items:center;border-top:3px solid #e8821e}
+.ring{width:96px;height:96px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#e8821e calc(var(--p)*1%),#263a66 0)}
+.ring b{width:74px;height:74px;border-radius:50%;background:#142141;display:grid;place-items:center;font-size:20px}
+#print{display:none}
+@media print{
+@page{size:A4;margin:12mm}
+body{background:#fff!important;color:#16213a!important}body>*:not(#print){display:none!important}
+#print{display:block;font:12px Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#print header{background:#0b2447;color:#fff;padding:18px;border-bottom:5px solid #e8720c;border-radius:10px 10px 0 0}
+#print header h1{margin:0;font:700 26px Georgia,serif;color:#fff}
+#print h3{color:#0b2447;border-bottom:2px solid #e8720c;padding-bottom:3px;margin:18px 0 6px}
+#print .st{display:flex;gap:8px;margin-top:10px}#print .st div{flex:1;border:1px solid #dfe5f1;border-radius:8px;padding:10px;text-align:center}#print .st b{display:block;font-size:20px;color:#e8720c}
+#print table{width:100%;border-collapse:collapse}#print th{background:#19376d;color:#fff;text-align:left}#print th,#print td{padding:5px 8px;border-bottom:1px solid #dfe5f1}#print tr:nth-child(even) td{background:#f2f5fb}
+}
+</style>
+</head>
+<body>
+<header id="hdr"><div><h1>Shanto <span>MedEdu</span></h1><small>Online Examination</small></div><div id="hdrR"></div></header>
+<div id="banner"></div>
+<main id="app"></main>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API=(()=>{const p=new URLSearchParams(location.search).get('api');if(p){try{localStorage.setItem('se_api',p)}catch(e){}return p}try{return localStorage.getItem('se_api')||''}catch(e){return ''}})();
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let S=ls.get('se_sess'),X=null,offset=0,tabKey='in';
+const fmt=ms=>new Date(ms).toLocaleString([], {day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+
+async function call(a,body){
+  let r,j;
+  try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({a},body||{}))});j=await r.json()}
+  catch(e){const er=new Error('Could not reach the exam server. Please check your internet connection.');er.net=true;throw er}
+  if(!j||j.ok===false)throw new Error((j&&j.error)||'Something went wrong. Please try again.');
+  return j;
+}
+function setBanner(t,off){$('banner').innerHTML=t?`<div class="banner ${off?'off':''}">${esc(t)}</div>`:''}
+function modal(html){$('modalBox').innerHTML=html;$('modal').classList.add('on')}
+function closeModal(){$('modal').classList.remove('on')}
+function loading(t){$('app').innerHTML=`<div class="card" style="text-align:center"><span class="spin"></span> ${esc(t||'Loading...')}</div>`}
+
+/* ---------- login ---------- */
+function viewLogin(msg){
+  $('hdrR').innerHTML='';
+  if(!API){$('app').innerHTML='<div class="card"><h2>Link incomplete</h2><p class="muted">This exam link is missing its server address. Please ask your teacher for the correct link.</p></div>';return}
+  $('app').innerHTML=`<div class="card"><div class="tabs"><button id="t1" class="${tabKey==='in'?'on':''}" onclick="tabKey='in';viewLogin()">Student Login</button><button class="${tabKey==='up'?'on':''}" onclick="tabKey='up';viewLogin()">Sign up</button><button id="t2" class="${tabKey==='code'?'on':''}" onclick="tabKey='code';viewLogin()">Exam Code</button></div>
+  ${tabKey==='in'?`<label>Student ID</label><input id="lid" autocomplete="username" autocapitalize="none"><label>Password</label><input id="lpw" type="password" autocomplete="current-password"><button class="btn" id="lgo" onclick="doLogin()">Log in</button>`
+  :`<label>Exam Code</label><input id="ccode" autocapitalize="characters"><label>Your Name</label><input id="cname"><label>Phone / Roll Number</label><input id="cphone"><button class="btn" id="lgo" onclick="doCode()">Continue</button>`}
+  <div id="lerr">${msg?`<div class="err">${esc(msg)}</div>`:''}</div></div>`;
+  ['lid','lpw','ccode','cname','cphone'].forEach(i=>{const e=$(i);if(e)e.addEventListener('keydown',ev=>{if(ev.key==='Enter')(tabKey==='in'?doLogin:doCode)()})});
+  if(tabKey==='up')viewSignup();
+}
+function viewSignup(){
+  document.querySelector('#app .card').innerHTML=`<div class="tabs"><button onclick="tabKey='in';viewLogin()">Student Login</button><button class="on">Sign up</button><button onclick="tabKey='code';viewLogin()">Exam Code</button></div><label>Full name</label><input id="un"><label>Phone number</label><input id="up" inputmode="tel"><label>Class</label><input id="uc" placeholder="SSC or HSC, and year"><label>Password (at least 6 characters)</label><input id="uw" type="password" autocomplete="new-password"><button class="btn" id="lgo" onclick="doSignup()">Send request</button><div id="lerr"></div>`;
+}
+async function doSignup(){
+  $('lgo').disabled=true;
+  try{await call('s.signup',{name:$('un').value,phone:$('up').value,cls:$('uc').value,password:$('uw').value});
+    document.querySelector('#app .card').innerHTML=`<h2>Request sent</h2><p class="muted">Your teacher will check it. After approval you will get your Student ID. Log in with that ID and the password you just chose.</p><button class="btn" onclick="tabKey='in';viewLogin()">Back to log in</button>`}
+  catch(e){lerr(e.message)}
+}
+function homeTabs(on){return S&&String(S.id||'').length?`<div class="tabs"><button class="${on==='ex'?'on':''}" onclick="viewHome()">My Exams</button><button class="${on==='me'?'on':''}" onclick="viewProgress()">My Progress</button><button class="${on==='mi'?'on':''}" onclick="viewMistakes()">My Mistakes</button></div>`:''}
+let PD=null;
+function progressPdf(){
+  const d=PD;if(!d)return;
+  let el=$('print');if(!el){el=document.createElement('div');el.id='print';document.body.appendChild(el)}
+  const sat=d.results.filter(r=>!r[5]&&Number(r[4])>0),avg=sat.length?Math.round(sat.reduce((s,r)=>s+r[3]/r[4]*100,0)/sat.length)+'%':'N/A';
+  const att=d.attendance.length?Math.round(d.attendance.filter(r=>r[1]!=='Absent').length/d.attendance.length*100)+'%':'N/A';
+  const tb=(t,h,rows)=>rows.length?`<h3>${t}</h3><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:'';
+  el.innerHTML=`<header><h1>Shanto MedEdu</h1>Medical Admission &amp; Academic Care<br><b>Student Progress Report</b></header><h2 style="color:#0b2447;margin:12px 0 0">${esc(d.name)}</h2>${esc([d.level,d.cls,d.school].filter(Boolean).join(', '))} | ${new Date().toLocaleDateString('en-GB')}<div class="st"><div><b>${avg}</b>Average score</div><div><b>${att}</b>Attendance</div><div><b>${sat.length}</b>Exams taken</div></div>`
+  +tb('Exam results',['Date','Exam','Subject','Marks','Score'],d.results.map(r=>[r[0],r[1],r[2],r[5]?'Absent':r[3]+' / '+r[4],!r[5]&&r[4]>0?Math.round(r[3]/r[4]*100)+'%':'']))
+  +tb('Attendance',['Date','Status'],d.attendance)+tb('Homework',['Date','Task','Due','Status'],d.homework)+tb('Fees paid',['Date','Month','Tk'],d.fees);
+  window.print();
+}
+async function viewProgress(){
+  loading('Loading your progress...');
+  let d;try{d=(await call('s.me',{token:S.token})).data}catch(e){$('app').innerHTML=homeTabs('me')+`<div class="card"><div class="err">${esc(e.message)}</div></div>`;return}
+  if(!d){$('app').innerHTML=homeTabs('me')+'<div class="card"><p class="muted">No records yet. Please check again after your teacher updates them.</p></div>';return}
+  PD=d;
+  const pct=r=>Number(r[4])>0?Math.round(Number(r[3])/Number(r[4])*100):0,sat=d.results.filter(r=>!r[5]);
+  const present=d.attendance.filter(r=>r[1]!=='Absent').length,avg=sat.length?Math.round(sat.reduce((s,r)=>s+pct(r),0)/sat.length)+'%':'No exams';
+  const att=d.attendance.length?Math.round(present/d.attendance.length*100)+'%':'No data';
+  const sec=(t,rows)=>`<div class="card"><h2>${t}</h2>${rows.join('')||'<p class="muted">Nothing yet.</p>'}</div>`;
+  const line=(a,b)=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><span>${a}</span><b>${b}</b></div>`;
+  $('app').innerHTML=homeTabs('me')+`<div class="card hero2"><div class="ring" style="--p:${parseInt(avg)||0}"><b>${parseInt(avg)>=0?avg:'0%'}</b></div><div><h2>${esc(d.name)}</h2><p class="muted">${esc([d.level,d.cls,d.school].filter(Boolean).join(', '))}</p></div></div><button class="btn" onclick="progressPdf()">Download PDF report</button><div class="card">${line('Attendance',att)}${line('Average exam score',avg)}${line('Exams taken',sat.length)}</div>`
+  +sec('Exam results',d.results.map(r=>line(`${esc(r[1])}<div class="muted">${esc(r[0])} ${esc(r[2])}</div>${r[5]?'':`<progress max="100" value="${pct(r)}" style="width:140px"></progress>`}`,r[5]?'Absent':`${esc(r[3])} / ${esc(r[4])}<div class="muted">${esc(r[6]||'')}</div>`)))
+  +sec('Attendance',d.attendance.map(r=>line(esc(r[0]),esc(r[1]))))
+  +sec('Homework',d.homework.map(r=>line(`${esc(r[1])}<div class="muted">Due ${esc(r[2]||r[0])}</div>`,esc(r[3]))))
+  +sec('Fees paid',d.fees.map(r=>line(`${esc(r[1]||r[0])}<div class="muted">${esc(r[0])}</div>`,'Tk '+esc(r[2]))));
+}
+const mistakeCard=m=>`<div class="card mist"><div class="muted">${esc(m.exam)} · ${esc(m.chapter)}</div><p style="white-space:pre-wrap"><b>${esc(m.text)}</b></p><div class="no">Your answer: ${esc(m.yours||'(no answer)')}</div><div class="yes">Correct answer: ${esc(m.correct)}</div>${m.explanation?`<div class="why">${esc(m.explanation)}</div>`:''}</div>`;
+async function viewMistakes(chap){
+  loading('Loading your mistakes...');
+  let all;try{all=(await call('s.mistakes',{token:S.token})).items}catch(e){$('app').innerHTML=homeTabs('mi')+`<div class="card"><div class="err">${esc(e.message)}</div></div>`;return}
+  const chs=[...new Set(all.map(m=>m.chapter))],list=all.filter(m=>!chap||m.chapter===chap);
+  $('app').innerHTML=homeTabs('mi')+(all.length?`<select aria-label="Chapter" onchange="viewMistakes(this.value)"><option value="">All chapters (${all.length})</option>${chs.map(c=>`<option value="${esc(c)}" ${c===chap?'selected':''}>${esc(c)} (${all.filter(m=>m.chapter===c).length})</option>`).join('')}</select>`+list.map(mistakeCard).join(''):'<div class="card"><p class="muted">No mistakes to show yet.</p></div>');
+}
+async function instantReview(){
+  const el=$('inst'),aid=X&&X.attemptId;if(!el||!aid)return;
+  try{const list=(await call('s.mistakes',{token:S.token})).items.filter(m=>m.attemptId===aid);
+    el.innerHTML=list.length?`<h2>Questions to review (${list.length})</h2>`+list.map(mistakeCard).join(''):''}catch(e){}
+}
+function lerr(m){$('lerr').innerHTML=`<div class="err">${esc(m)}</div>`;$('lgo').disabled=false}
+async function doLogin(){
+  const id=$('lid').value.trim(),pw=$('lpw').value;
+  if(!id||!pw)return lerr('Enter your Student ID and password.');
+  $('lgo').disabled=true;
+  try{const j=await call('s.login',{id,password:pw});S={token:j.token,name:j.name,id:j.id,guest:false};ls.set('se_sess',S);viewHome()}catch(e){lerr(e.message)}
+}
+async function doCode(){
+  const code=$('ccode').value.trim(),name=$('cname').value.trim(),phone=$('cphone').value.trim();
+  if(!code||!name||!phone)return lerr('Enter the exam code, your name and phone / roll number.');
+  $('lgo').disabled=true;
+  try{const j=await call('s.code',{code,name,phone});S={token:j.token,name:j.name,guest:true,exam:j.exam};ls.set('se_sess',S);viewHome()}catch(e){lerr(e.message)}
+}
+function logout(){ls.del('se_sess');S=null;viewLogin()}
+
+/* ---------- home ---------- */
+let HOME_TAB='exams',LIST=[];
+async function viewHome(){
+  $('hdrR').innerHTML=`<button onclick="logout()">Log out</button>`;
+  loading('Loading your exams...');
+  try{const j=await call('s.exams',{token:S.token});LIST=j.exams;offset=j.serverNow-Date.now()}
+  catch(e){if(e.net){$('app').innerHTML=`<div class="card"><div class="err">${esc(e.message)}</div><button class="btn" onclick="viewHome()">Try again</button></div>`;return}ls.del('se_sess');S=null;return viewLogin(e.message)}
+  renderHome();
+}
+function renderHome(){
+  const ex=LIST.map(e=>{
+    const open=e.window==='open',st=e.state;
+    let chip,action='';
+    if(st==='submitted'||st==='can_retry'&&!open){chip='<span class="chip g">Submitted</span>'}
+    else if(e.window==='upcoming')chip='<span class="chip o">Upcoming</span>';
+    else if(e.window==='ended')chip='<span class="chip r">Ended</span>';
+    else chip='<span class="chip g">Open now</span>';
+    if(open&&(st==='none'||st==='in_progress'||st==='can_retry')){
+      action=`${e.needsCode&&st!=='in_progress'?`<label>Exam code</label><input id="xc_${esc(e.id)}" autocapitalize="characters">`:''}<button class="btn" onclick="startExam('${esc(e.id)}')">${st==='in_progress'?'Resume Exam':'Start Exam'}</button>`;
+    }
+    return `<div class="card exam"><div class="row"><h3>${esc(e.title)}</h3>${chip}</div>
+    <div class="kv"><span>${esc(e.subject||'')}</span><span>${e.duration} min</span><span>${e.questionCount} questions</span><span>${e.totalMarks} marks</span></div>
+    <div class="muted">${fmt(e.startMs)} - ${fmt(e.endMs)}</div>${action}</div>`}).join('')||'<div class="card muted">No exams available for you right now.</div>';
+  const rs=LIST.filter(e=>e.state==='submitted'||e.state==='can_retry').map(e=>`<div class="card exam"><div class="row"><h3>${esc(e.title)}</h3><span class="chip ${e.resultsPublished?'g':'o'}">${e.resultsPublished?'Result published':'Result pending'}</span></div><div class="kv"><span>${esc(e.subject||'')}</span><span>${e.totalMarks} marks</span></div><button class="btn alt" style="margin-top:6px" onclick="viewResult('${esc(e.id)}')">View Result</button></div>`).join('')||'<div class="card muted">You have not submitted any exam yet.</div>';
+  $('app').innerHTML=homeTabs('ex')+`<div class="card"><div class="row"><div><b>${esc(S.name)}</b><div class="muted">${S.guest?'Guest (exam code)':'Student ID: '+esc(S.id)}</div></div></div></div>
+  <div class="tabs"><button class="${HOME_TAB==='exams'?'on':''}" onclick="HOME_TAB='exams';renderHome()">My Exams</button><button class="${HOME_TAB==='res'?'on':''}" onclick="HOME_TAB='res';renderHome()">My Results</button></div>
+  ${HOME_TAB==='exams'?ex:rs}<div id="herr"></div>`;
+}
+
+/* ---------- taking an exam ---------- */
+async function startExam(id){
+  const ci=$('xc_'+id),code=ci?ci.value.trim():'';
+  const e=LIST.find(x=>x.id===id);
+  if(e&&e.needsCode&&e.state!=='in_progress'&&!code){$('herr').innerHTML='<div class="err">Enter the exam code first.</div>';return}
+  loading('Starting exam...');
+  let j;
+  try{j=await call('s.start',{token:S.token,examId:id,code})}
+  catch(err){renderHome();$('herr').innerHTML=`<div class="err">${esc(err.message)}</div>`;return}
+  const key='se_att_'+j.attemptId,loc=ls.get(key);
+  X={id,title:j.title,attemptId:j.attemptId,deadline:j.deadline,qs:j.questions,instructions:j.instructions,neg:j.negative,answers:(loc&&loc.answers)||j.answers||{},review:(loc&&loc.review)||{},idx:(loc&&loc.idx)||0,tabs:(loc&&loc.tabs)||0,dirty:false,key,done:false};
+  offset=j.serverNow-Date.now();
+  if(!loc){ls.set(key,{answers:X.answers,review:X.review,idx:0,tabs:0})}
+  if(!loc&&X.instructions){showInstructions()}else beginExam();
+}
+function showInstructions(){
+  $('hdrR').innerHTML='';
+  $('app').innerHTML=`<div class="card"><h2>${esc(X.title)}</h2><div class="kv"><span>${X.qs.length} questions</span><span>Time left: ${Math.max(0,Math.round((X.deadline-(Date.now()+offset))/60000))} min</span>${X.neg?`<span>Negative marking: ${X.neg} per wrong MCQ</span>`:''}</div><div class="qtext" style="font-size:15px">${esc(X.instructions)}</div><p class="muted">Your answers are saved automatically. The exam submits itself when time runs out. Leaving this tab is recorded.</p><button class="btn" onclick="beginExam()">Begin Exam</button></div>`;
+}
+function beginExam(){
+  $('hdr').style.display='none';
+  window.addEventListener('beforeunload',leaveWarn);
+  document.addEventListener('visibilitychange',vis);
+  X.timer=setInterval(tick,1000);X.auto=setInterval(()=>{if(X.dirty)saveRemote()},60000);
+  drawExam();tick();
+  initPhotos();
+}
+const leaveWarn=e=>{if(X&&!X.done){e.preventDefault();e.returnValue=''}};
+function vis(){if(X&&!X.done&&document.hidden){X.tabs++;persist();}}
+function persist(){if(X)ls.set(X.key,{answers:X.answers,review:X.review,idx:X.idx,tabs:X.tabs,uploads:X.up||{}})}
+function remaining(){return X.deadline-(Date.now()+offset)}
+function tick(){
+  if(!X||X.done)return;
+  const r=remaining(),t=$('tm');
+  if(r<=0){if(t)t.textContent='00:00';return finalSubmit(true)}
+  if(t){const m=Math.floor(r/60000),s=Math.floor(r%60000/1000);t.textContent=(m>=60?Math.floor(m/60)+':'+String(m%60).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(s).padStart(2,'0');t.classList.toggle('low',r<300000)}
+}
+function answered(q){const a=X.answers[q.id];return Array.isArray(a)?a.length>0:!!(a&&String(a).trim())||photosOf(q.id).length>0}
+function drawExam(){
+  const q=X.qs[X.idx],n=X.qs.length,w=q.type==='short'||q.type==='long',multi=q.type==='multi';
+  const a=X.answers[q.id];
+  let body='';
+  if(w){body=`<textarea id="wa" maxlength="2500" placeholder="Type your answer here..."  oninput="setText(this.value)">${esc(a||'')}</textarea><div class="muted" id="cc">${(a||'').length} / 2500</div><div id="ph"></div>`}
+  else body=(multi?'<div class="muted" style="margin-bottom:8px">Select all that apply</div>':'')+q.options.map((o,i)=>{const sel=Array.isArray(a)&&a.includes(o.k);return `<button class="opt ${sel?'sel':''}" onclick="pick('${esc(o.k)}')"><span class="l">${q.type==='tf'?(o.k==='True'?'T':'F'):String.fromCharCode(65+i)}</span><span>${esc(o.t)}</span></button>`}).join('');
+  $('app').innerHTML=`<div class="topbar"><div class="t">${esc(X.title)}</div><div class="timer" id="tm">--:--</div><button class="btn sm" style="background:#fff;color:var(--navy)" onclick="confirmSubmit()">Submit</button></div>
+  <div style="padding-top:12px"><div id="offb"></div><div class="card"><div class="qhead"><span>Question ${X.idx+1} of ${n}</span><span>${q.marks} mark${q.marks==1?'':'s'}</span></div><div class="qtext">${esc(q.text)}</div>${body}
+  <div class="nav"><button class="btn alt" onclick="clearAns()">Clear</button><button class="btn alt" style="${X.review[q.id]?'background:#ffedd5;border-color:#fdba74':''}" onclick="toggleRev()">${X.review[q.id]?'Marked ✓':'Mark for review'}</button></div>
+  <div class="nav"><button class="btn alt" ${X.idx===0?'disabled':''} onclick="go(${X.idx-1})">Previous</button><button class="btn" style="margin:0" ${X.idx===n-1?'disabled':''} onclick="go(${X.idx+1})">Next</button></div></div>
+  <div class="card"><div class="legend"><span><i style="background:#86efac"></i>Answered</span><span><i style="background:#fdba74"></i>Review</span><span><i style="background:#e5e7eb"></i>Not answered</span></div><div class="pal">${X.qs.map((x,i)=>`<button class="${X.review[x.id]?'r':(answered(x)?'a':'')} ${i===X.idx?'c':''}" onclick="go(${i})">${i+1}</button>`).join('')}</div></div></div>`;
+  if(w)drawPhotos();
+  tick();
+}
+function go(i){if(i<0||i>=X.qs.length)return;X.idx=i;persist();drawExam();window.scrollTo(0,0)}
+function pick(k){
+  const q=X.qs[X.idx],cur=Array.isArray(X.answers[q.id])?X.answers[q.id].slice():[];
+  if(q.type==='multi'){const i=cur.indexOf(k);if(i>=0)cur.splice(i,1);else cur.push(k);X.answers[q.id]=cur}
+  else X.answers[q.id]=cur[0]===k?[]:[k];
+  X.dirty=true;persist();drawExam();
+}
+function setText(v){const q=X.qs[X.idx];X.answers[q.id]=v;X.dirty=true;persist();const c=$('cc');if(c)c.textContent=v.length+' / 2500'}
+function clearAns(){const q=X.qs[X.idx];delete X.answers[q.id];X.dirty=true;persist();drawExam()}
+function toggleRev(){const q=X.qs[X.idx];if(X.review[q.id])delete X.review[q.id];else X.review[q.id]=1;persist();drawExam()}
+/* ---------- Answer photos ---------- */
+/* Pending photos and thumbnails live in IndexedDB; localStorage keeps only Drive file IDs */
+let dbp=null,flushing=null;
+function db(){return dbp||(dbp=new Promise(res=>{try{const r=indexedDB.open('se_photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'cid'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}}))}
+async function dbDo(mode,fn){const d=await db();if(!d)return null;return new Promise(res=>{try{const t=d.transaction('p',mode),q=fn(t.objectStore('p'));t.oncomplete=()=>res(q&&q.result);t.onerror=t.onabort=()=>res(null)}catch(e){res(null)}})}
+const dbPut=p=>dbDo('readwrite',s=>s.put({cid:p.cid,attemptId:p.attemptId,qid:p.qid,data:p.data,fileId:p.fileId}));
+const dbDel=p=>dbDo('readwrite',s=>s.delete(p.cid));
+async function dbClear(aid){for(const p of (await dbDo('readonly',s=>s.getAll()))||[])if(p.attemptId===aid)dbDel(p)}
+const photosOf=qid=>((X&&X.photos)||[]).filter(p=>p.qid===qid);
+const pendingPhotos=()=>((X&&X.photos)||[]).filter(p=>!p.fileId);
+function syncIds(){X.up={};X.photos.forEach(p=>{if(p.fileId)(X.up[p.qid]=X.up[p.qid]||[]).push(p.fileId)});persist()}
+async function initPhotos(){
+  const x=X,saved=ls.get(x.key)||{};x.up=saved.uploads||{};x.photos=[];
+  const local=((await dbDo('readonly',s=>s.getAll()))||[]).filter(p=>p.attemptId===x.attemptId);
+  let ids=x.up,online=false;
+  try{ids=(await call('s.photos',{token:S.token,attemptId:x.attemptId})).uploads;online=true}catch(e){}
+  Object.keys(ids||{}).forEach(qid=>ids[qid].forEach(f=>x.photos.push(local.find(p=>p.fileId===f)||{cid:f,attemptId:x.attemptId,qid,fileId:f})));
+  local.forEach(p=>{if(!x.photos.some(y=>y.cid===p.cid)){if(!p.fileId)x.photos.push(p);else if(!online)x.photos.push(p)}});
+  if(X!==x||x.done)return;
+  syncIds();drawPhotos();flushPhotos();
+}
+function drawPhotos(){
+  const el=$('ph');if(!el||!X.photos)return;
+  const q=X.qs[X.idx],list=photosOf(q.id);
+  el.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:12px;margin:12px 0">${list.map(p=>`<div style="position:relative;width:90px">${p.data?`<img alt="Your answer photo" style="width:90px;height:90px;object-fit:cover;border-radius:10px;border:1px solid var(--line)" src="data:image/jpeg;base64,${p.data}">`:'<div class="muted" style="width:90px;height:90px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center">Uploaded</div>'}<button type="button" aria-label="Remove photo" onclick="removePhoto('${esc(p.cid)}')" style="position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;border:0;background:#b91c1c;color:#fff;font-size:18px">×</button><div class="muted" style="font-size:12px">${p.fileId?'Uploaded ✓':p.busy?`<progress style="width:90px"></progress>Uploading`:'Saved on device'}</div>${p.err?`<div style="font-size:12px;color:#b91c1c">${esc(p.err)}</div>`:''}</div>`).join('')}</div>
+  <label class="btn alt" style="display:block;text-align:center;cursor:pointer">Attach photos<input type="file" accept="image/jpeg,image/png,image/heic,image/heif,.heic,.heif" multiple hidden onchange="addPhotos(this)" ${list.length>=5?'disabled':''}></label>
+  <div class="muted">${list.length} / 5 photos</div>${list.some(p=>!p.fileId)?'<div class="muted">Photos marked "Saved on device" are not with your teacher yet. They upload when you are online. Keep this page open.</div><button type="button" class="btn alt" onclick="flushPhotos()">Retry upload</button>':''}<div id="pherr">${X.pherr?`<div class="err">${esc(X.pherr)}</div>`:''}</div>`;
+}
+async function compress(file){
+  const url=URL.createObjectURL(file),img=new Image();
+  try{img.src=url;await img.decode()}catch(e){throw new Error('This browser cannot read this photo. If it is HEIC, take it as JPG.')}finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}
+  const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+  const data=c.toDataURL('image/jpeg',0.8).split(',')[1];
+  if(data.length*3/4>2*1024*1024)throw new Error('Photo is still larger than 2 MB. Please take it again.');
+  return data;
+}
+async function addPhotos(input){
+  const x=X,qid=x.qs[x.idx].id,files=[...input.files];input.value='';x.pherr='';
+  if(!x.photos)return;
+  for(const f of files){
+    try{
+      const data=await compress(f);
+      if(photosOf(qid).length>=5){x.pherr='You can attach up to 5 photos per question.';break}
+      const p={cid:Date.now().toString(36)+Math.random().toString(36).slice(2,8),attemptId:x.attemptId,qid,data};
+      x.photos.push(p);await dbPut(p);
+    }catch(e){x.pherr=e.message}
+  }
+  drawPhotos();flushPhotos();
+}
+function flushPhotos(){
+  if(flushing)return flushing;
+  const x=X;if(!x||!x.photos)return Promise.resolve();
+  return flushing=(async()=>{
+    const tried=new Set();let p;
+    while((p=x.photos.find(y=>!y.fileId&&!tried.has(y)))){
+      tried.add(p);p.busy=true;p.err='';if(X===x&&!x.busy)drawPhotos();
+      try{
+        const j=await call('s.upload',{token:S.token,attemptId:x.attemptId,qid:p.qid,cid:p.cid,data:p.data});
+        if(x.photos.includes(p)){p.fileId=j.fileId;await dbPut(p)}
+        else await call('s.delphoto',{token:S.token,attemptId:x.attemptId,qid:p.qid,fileId:j.fileId});
+      }catch(e){p.err=e.net?'Upload failed (offline).':e.message}
+      p.busy=false;if(X===x){syncIds();if(!x.busy&&!x.done){drawPhotos()}}
+    }
+  })().finally(()=>{flushing=null});
+}
+async function removePhoto(cid){
+  const p=X.photos.find(y=>y.cid===cid);if(!p)return;
+  X.pherr='';
+  if(p.fileId){try{await call('s.delphoto',{token:S.token,attemptId:X.attemptId,qid:p.qid,fileId:p.fileId})}catch(e){X.pherr='Could not remove the photo. '+e.message;return drawPhotos()}}
+  X.photos=X.photos.filter(y=>y!==p);await dbDel(p);syncIds();drawExam();
+}
+async function saveRemote(){
+  try{await call('s.save',{token:S.token,attemptId:X.attemptId,answers:X.answers,tabs:X.tabs});X.dirty=false;const b=$('offb');if(b)b.innerHTML=''}
+  catch(e){const b=$('offb');if(b)b.innerHTML='<div class="banner off" style="border-radius:10px;margin-bottom:10px">You seem to be offline. Answers are saved on this device and will sync when you are back online.</div>'}
+}
+function confirmSubmit(){
+  const n=X.qs.length,a=X.qs.filter(answered).length,r=Object.keys(X.review).length;
+  const wait=pendingPhotos().length;
+  modal(`<h2>Submit exam?</h2>${wait?`<div class="err">${wait} photo(s) not uploaded yet. They are saved on this device, and any that cannot upload before submission will not be sent.</div>`:''}<p class="muted">Answered ${a} of ${n}.${n-a?` ${n-a} not answered.`:''}${r?` ${r} marked for review.`:''}<br>You cannot change answers after submitting.</p><div class="nav"><button class="btn alt" onclick="closeModal()">Keep working</button><button class="btn green" style="margin:0" onclick="closeModal();finalSubmit(false)">Submit</button></div>`);
+}
+async function finalSubmit(auto){
+  if(!X||X.done||X.busy)return;
+  X.busy=true;
+  clearInterval(X.timer);clearInterval(X.auto);
+  const payload={token:S.token,attemptId:X.attemptId,answers:X.answers,tabs:X.tabs};
+  $('app').innerHTML=`<div class="card" style="text-align:center;margin-top:20px"><span class="spin"></span> ${auto?'Time is up. ':''}Submitting your answers...</div>`;
+  try{await flushPhotos();await call('s.submit',payload);completed(auto)}
+  catch(e){
+    if(e.net){ls.set('se_pending',payload);X.done=true;pendingView()}
+    else if(auto){setTimeout(()=>{X.busy=false;finalSubmit(true)},2000+Math.random()*3000)}
+    else{X.busy=false;X.timer=setInterval(tick,1000);X.auto=setInterval(()=>{if(X.dirty)saveRemote()},60000);drawExam();modal(`<h2>Could not submit</h2><p class="muted">${esc(e.message)}</p><button class="btn" onclick="closeModal()">OK</button>`)}
+  }
+}
+function completed(auto){
+  if(X&&X.attemptId)dbClear(X.attemptId);
+  X.done=true;ls.del(X.key);ls.del('se_pending');
+  window.removeEventListener('beforeunload',leaveWarn);document.removeEventListener('visibilitychange',vis);
+  $('hdr').style.display='';$('hdrR').innerHTML=`<button onclick="logout()">Log out</button>`;
+  $('app').innerHTML=`<div class="card" style="text-align:center"><div style="font-size:44px">✅</div><h2>Exam submitted</h2><p class="muted">${auto?'Your time ended and your answers were submitted automatically. ':''}Your answers have been recorded. Results will appear in "My Results" once your teacher publishes them.</p><button class="btn" onclick="X=null;viewHome()">Back to my exams</button></div>`;
+  $('app').insertAdjacentHTML('beforeend','<div id="inst"></div>');instantReview();
+}
+function pendingView(){
+  $('hdr').style.display='';
+  $('app').innerHTML=`<div class="card" style="text-align:center"><div style="font-size:40px">📶</div><h2>Answers saved on this device</h2><p class="muted">You are offline, so your exam could not be sent yet. Keep this page open and connect to the internet. It will submit automatically.</p><button class="btn" onclick="retryPending()">Try now</button><div id="perr"></div></div>`;
+  clearInterval(X&&X.retry);if(X)X.retry=setInterval(retryPending,10000);
+}
+async function retryPending(){
+  const p=ls.get('se_pending');if(!p)return;
+  try{await flushPhotos();await call('s.submit',p);if(X&&X.retry)clearInterval(X.retry);ls.del('se_pending');if(X)ls.del(X.key);completed(false)}
+  catch(e){const el=$('perr');if(el)el.innerHTML=`<div class="err">${esc(e.message)}</div>`}
+}
+window.addEventListener('online',()=>{if(X&&!X.done)flushPhotos();if(ls.get('se_pending'))retryPending();else if(X&&!X.done&&X.dirty)saveRemote()});
+
+/* ---------- result ---------- */
+async function viewResult(id){
+  loading('Loading result...');
+  let r;
+  try{r=await call('s.result',{token:S.token,examId:id})}catch(e){renderHome();$('herr').innerHTML=`<div class="err">${esc(e.message)}</div>`;return}
+  if(!r.published){$('app').innerHTML=`<div class="card"><h2>Result not ready</h2><p class="muted">${esc(r.message||'Results have not been published yet.')}</p><button class="btn" onclick="renderHome()">Back</button></div>`;return}
+  const rv=(r.review||[]).map((q,i)=>{
+    const wr=q.type==='short'||q.type==='long';
+    const ys=wr?esc(q.yours||'(no answer)'):((q.yours||[]).map(k=>{const o=q.options.find(x=>x.k===k);return esc(o?o.t:k)}).join(', ')||'(no answer)');
+    const cs=wr?'':(q.correct||[]).map(k=>{const o=q.options.find(x=>x.k===k);return esc(o?o.t:k)}).join(', ');
+    const good=!wr&&JSON.stringify((q.yours||[]).slice().sort())===JSON.stringify((q.correct||[]).slice().sort());
+    return `<div class="rev"><div class="muted">Q${i+1} · ${q.awarded==null?'-':q.awarded} / ${q.marks}</div><div class="qtext" style="font-size:16px;margin:4px 0">${esc(q.text)}</div><div>Your answer: <span class="${wr?'':(good?'ok2':'bad')}">${ys}</span></div>${wr?'':`<div>Correct answer: <b>${cs}</b></div>`}${q.explanation?`<div class="muted" style="margin-top:4px">${esc(q.explanation)}</div>`:''}${q.comment?`<div class="muted">Teacher comment: ${esc(q.comment)}</div>`:''}</div>`}).join('');
+  $('app').innerHTML=`<div class="card"><h2>${esc(r.title)}</h2><div class="stats"><div class="stat"><b>${r.total} / ${r.totalMarks}</b><span>Total marks</span></div><div class="stat"><b>${r.percent}%</b><span>Percentage</span></div><div class="stat"><b>${esc(r.grade)}</b><span>Grade</span></div><div class="stat"><b>${r.rank} / ${r.of}</b><span>Position</span></div></div>
+  <div class="kv"><span>MCQ: ${r.mcq}</span><span>Written: ${r.written}</span><span>Correct: ${r.correct}</span><span>Wrong: ${r.wrong}</span><span>Unanswered: ${r.unanswered}</span></div><span class="chip ${r.passed?'g':'r'}">${r.passed?'Passed':'Not passed'}</span>
+  <button class="btn alt" onclick="renderHome()">Back</button></div>${rv?`<div class="card"><h2>Answer review</h2>${rv}</div>`:''}`;
+}
+
+/* ---------- boot ---------- */
+(async function(){
+  if(!S){viewLogin();return}
+  const p=ls.get('se_pending');
+  if(p){X={key:'',attemptId:p.attemptId,done:false};try{await call('s.submit',p);ls.del('se_pending');X=null}catch(e){if(e.net){pendingView();return}ls.del('se_pending');X=null}}
+  viewHome();
+})();
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import { mkdir, copyFile, readFile, writeFile, access } from 'node:fs/promises';
+import { mkdir, copyFile, readFile, writeFile, access, cp } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const repoRoot = resolve(process.cwd(), '..');
@@ -11,6 +11,8 @@ for (const name of ['index.html', 'exam.html']) {
   catch { throw new Error(`Required website file is missing: ${name}`); }
   await copyFile(source, resolve(webRoot, name));
 }
+
+await cp(resolve(process.cwd(), 'icons'), resolve(webRoot, 'icons'), { recursive: true });
 
 for (const name of ['service-worker.js', 'manifest.webmanifest']) {
   await copyFile(resolve(process.cwd(), name), resolve(webRoot, name));

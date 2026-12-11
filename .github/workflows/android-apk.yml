@@ -1,0 +1,49 @@
+name: Build Shanto MedEdu Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - android-app-build
+    paths:
+      - 'android-app/**'
+      - '.github/workflows/android-apk.yml'
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Install npm dependencies
+        working-directory: android-app
+        run: npm install
+      - name: Build debug APK
+        working-directory: android-app
+        run: npm run build:android
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shanto-MedEdu-debug-APK
+          path: android-app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30

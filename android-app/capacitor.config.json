@@ -1,0 +1,15 @@
+{
+  "appId": "com.shantomededu.tuitionmanager",
+  "appName": "Shanto MedEdu",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1000,
+      "backgroundColor": "#10224a",
+      "showSpinner": false
+    }
+  }
+}

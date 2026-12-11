@@ -37,16 +37,6 @@ const adaptive = `<?xml version="1.0" encoding="utf-8"?>
 </adaptive-icon>`;
 await writeFile(resolve(anydpi, 'ic_launcher.xml'), adaptive);
 await writeFile(resolve(anydpi, 'ic_launcher_round.xml'), adaptive);
-const values = resolve(androidRes, 'values');
-await mkdir(values, { recursive: true });
-const colorsPath = resolve(values, 'colors.xml');
-let colors = '';
-try { colors = await readFile(colorsPath, 'utf8'); } catch {}
-if (!colors.includes('ic_launcher_background')) {
-  if (colors.includes('</resources>')) colors = colors.replace('</resources>', '    <color name="ic_launcher_background">#10224a</color>\n</resources>');
-  else colors = '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#10224a</color>\n</resources>\n';
-  await writeFile(colorsPath, colors);
-}
 for (const [name, size] of [['icon-192.png',192],['icon-512.png',512]]) {
   const icon = await sharp({ create: { width: size, height: size, channels: 3, background } })
     .composite([{ input: await sharp(source).resize(Math.round(size * 0.82), Math.round(size * 0.82), { fit: 'contain' }).png().toBuffer(), gravity: 'centre' }])

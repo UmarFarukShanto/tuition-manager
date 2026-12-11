@@ -4,13 +4,14 @@
   "private": true,
   "description": "Capacitor Android app for Shanto MedEdu",
   "scripts": {
-    "build:android": "node scripts/prepare-web.mjs && npx cap add android && npx cap sync android && cd android && ./gradlew assembleDebug"
+    "build:android": "node scripts/prepare-web.mjs && npx cap add android && node scripts/generate-icons.mjs && npx cap sync android && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
     "@capacitor/android": "7.4.3",
     "@capacitor/core": "7.4.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "7.4.3"
+    "@capacitor/cli": "7.4.3",
+    "sharp": "^0.34.3"
   }
 }

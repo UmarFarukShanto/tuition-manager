@@ -4,6 +4,7 @@ import sharp from 'sharp';
 
 const root = resolve(process.cwd());
 const androidRes = resolve(root, 'android/app/src/main/res');
+await mkdir(resolve(root, 'icons'), { recursive: true });
 const b64 = (await readFile(resolve(root, 'assets/shanto-mededu-logo.jpg.b64'), 'utf8')).trim();
 const source = Buffer.from(b64, 'base64');
 const background = '#10224a';
@@ -25,7 +26,7 @@ for (const [density, size] of Object.entries(sizes)) {
     .png().toBuffer();
   await writeFile(resolve(dir, 'ic_launcher.png'), icon);
   await writeFile(resolve(dir, 'ic_launcher_round.png'), icon);
-  await writeFile(resolve(dir, 'ic_launcher_foreground.png'), await sharp(foreground).resize(size * 2, size * 2).png().toBuffer());
+  await writeFile(resolve(dir, 'ic_launcher_foreground.png'), await sharp(foreground).resize(Math.round(size * 2.25), Math.round(size * 2.25)).png().toBuffer());
 }
 const anydpi = resolve(androidRes, 'mipmap-anydpi-v26');
 await mkdir(anydpi, { recursive: true });
